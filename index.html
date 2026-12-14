@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מעבדת ההשקעות</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מעבדה">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#ffffff,#1f2327);--steel:light-dark(#d5dbe0,#2a3036);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#5b6670,#97a3ad);--red:#e8251a;--up:light-dark(#1f7a4a,#4cc483);--line:light-dark(#e3e7ea,#2c3238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+header{background:#16191c;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
+header small{color:#97a3ad;font-size:13px}
+h1{font-size:15px;font-weight:500;margin:0 0 10px;color:#c9d1d8}
+.big{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.chg{font-size:17px;font-weight:700;margin-inline-start:8px}
+.up{color:var(--up)}.dn{color:var(--red)}
+header .up{color:#4cc483}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:#22272c;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:17px}.kpi span{font-size:12.5px;color:#97a3ad}
+main{max-width:760px;margin:0 auto;padding:0 12px}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}
+h2{font-size:18px;margin:0 0 8px;line-height:1.2}
+h3{font-size:15px;margin:14px 0 4px}
+.meta{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.sym{font-weight:700;font-size:16px}
+.pill{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--steel);color:var(--ink)}
+.pill.r{background:var(--red);color:#fff}.pill.g{background:#1f7a4a;color:#fff}
+nav{position:fixed;bottom:0;inset-inline:0;background:#16191c;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:#97a3ad;font:500 13px Heebo,sans-serif;padding:12px 2px 14px;min-height:56px;cursor:pointer}
+nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+nav button:focus-visible{outline:2px solid #fff}
+.bars div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--steel)}
+svg text{font:12px Heebo,sans-serif;fill:var(--mute)}
+.rep{cursor:pointer}.rep:focus-visible{outline:2px solid var(--red)}
+.body p,.body li{font-size:15.5px}.body ul{padding-inline-start:20px;margin:4px 0}
+.fact{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.fact .st{unicode-bidi:plaintext;display:block}
+a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
+.back{background:var(--steel);border:0;border-radius:10px;padding:10px 14px;font:500 15px Heebo,sans-serif;color:var(--ink);min-height:44px;cursor:pointer}
+.empty{color:var(--mute);padding:8px 0}
+.err{background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin:12px 0}
+.checks div{font-size:13.5px;padding:2px 0}
+.tip{font-size:13px;color:var(--mute);margin:14px 4px}
+#lock{position:fixed;inset:0;background:#16191c;color:#fff;display:none;flex-direction:column;justify-content:center;padding:24px;z-index:9}
+#lock.on{display:flex}#lock h2{font-size:30px;margin:0 0 6px}#lock p{color:#97a3ad;margin:0 0 18px}
+#lock input{font:16px Heebo,sans-serif;padding:14px;border-radius:12px;border:1px solid #3a4148;background:#22272c;color:#fff;width:100%;min-height:48px}
+#lock button{margin-top:12px;font:700 16px Heebo,sans-serif;padding:14px;border:0;border-radius:12px;background:#e8251a;color:#fff;min-height:48px;cursor:pointer}
+#lock label{display:flex;gap:8px;align-items:center;margin-top:12px;color:#c9d1d8;font-size:14px}#lock label input{width:auto;min-height:0}
+#lockerr{color:#ff8a80;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<form id="lock"><h2>מעבדת ההשקעות</h2><p>הנתונים מוצפנים. הכנס את הסיסמה פעם אחת במכשיר הזה.</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="סיסמה" aria-label="סיסמה">
+<label><input id="rem" type="checkbox" checked> לזכור במכשיר הזה</label>
+<button type="submit">פתיחה</button><div id="lockerr"></div></form>
+<header>
+  <h1>מעבדת ההשקעות · התיק האמיתי</h1>
+  <div><span class="big" id="v">טוען…</span><span class="chg" id="vc"></span></div>
+  <small id="asof">טוען…</small>
+  <div class="kpis">
+    <div class="kpi"><b id="k1">–</b><span>מזומן</span></div>
+    <div class="kpi"><b id="k2">–</b><span>פוזיציות (מקסימום לפי עמלות)</span></div>
+    <div class="kpi"><b id="k3">–</b><span>עמלות עד היום</span></div>
+  </div>
+</header>
+<main>
+  <div id="msg"></div>
+  <section id="t-pf" class="on">
+    <div class="card"><h2>פוזיציות</h2><div id="pos"></div></div>
+    <div class="card"><h2>עסקאות שרשמת</h2><div id="trades"></div><p class="meta">רושמים בטלגרם: /buy SYMBOL כמות מחיר</p></div>
+  </section>
+  <section id="t-rec">
+    <div class="card"><h2>המלצות</h2><div id="recs"></div></div>
+  </section>
+  <section id="t-res">
+    <div id="repview"></div>
+    <div id="replist">
+      <div class="card"><h2>בתור למחקר הבא</h2><div id="queue"></div></div>
+      <div class="card"><h2>דוחות מחקר</h2><div id="reps"></div></div>
+    </div>
+  </section>
+  <section id="t-exp">
+    <div class="card"><h2 id="exph">תיקי נייר מול VOO</h2><p class="meta">כל תיק התחיל ב-10,000 ₪. 8 שבועות של מסחר על נייר לפני כסף אמיתי.</p><svg id="chart" width="100%" height="230"></svg><div id="legend" class="bars"></div></div>
+  </section>
+  <section id="t-sys">
+    <div class="card"><h2>בריאות המערכת</h2><div id="jobs"></div></div>
+    <div class="card"><h2>מגבלות שהעמלות מכתיבות</h2><div id="feas"></div></div>
+    <button class="back" id="logout" style="margin:8px 4px">נעילה ושכחת הסיסמה במכשיר</button>
+    <p class="tip">להוספה למסך הבית: באייפון ב-Safari, שיתוף ← "הוסף למסך הבית". באנדרואיד ב-Chrome, תפריט ⋮ ← "התקן אפליקציה".</p>
+  </section>
+</main>
+<nav>
+  <button data-t="pf" class="on">תיק</button>
+  <button data-t="rec">המלצות</button>
+  <button data-t="res">מחקר</button>
+  <button data-t="exp">ניסוי</button>
+  <button data-t="sys">מערכת</button>
+</nav>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils = x => (x == null ? '–' : Math.round(x).toLocaleString('he-IL') + ' ₪');
+const pct = x => x == null ? '' : '⁦' + (x >= 0 ? '+' : '') + (x * 100).toFixed(1) + '%⁩';
+const cls = x => x >= 0 ? 'up' : 'dn';
+const usd = x => x == null ? '–' : '⁦' + Number(x).toFixed(2) + '$⁩';
+const dm = d => d ? `${+d.slice(8,10)}/${+d.slice(5,7)}` : '';
+const ACT = {buy:'קנייה',add:'הגדלה',sell:'מכירה',trim:'הקטנה',hold:'להחזיק',wait:'להמתין',avoid:'להימנע',paper_only:'נייר בלבד'};
+const ST = {proposed:'הוצעה',approved_by_risk:'אושרה',vetoed:'נחסמה',executed_by_owner:'בוצעה',declined_by_owner:'דחית',expired:'פגה'};
+const AG = {researcher:'חוקר',critic:'מבקר',manager:'מנהל'};
+const KIND = {fact:'עובדה',forecast:'תחזית',opinion:'דעה',rumor:'שמועה'};
+const RULE = {data_fresh:'נתונים עדכניים',devils_advocate:'מבקר עצמאי',drawdown_halt:'עצירה בירידה',capital_cap:'תקרת הון',no_leverage:'בלי מינוף',min_cash:'מזומן מינימלי',cost_cap:'עלות קנייה ומכירה',position_count:'מספר פוזיציות',sector_cap:'ריכוז בסקטור',stop_defined:'סטופ מוגדר',planned_loss:'הפסד מתוכנן',strategy_approved_for_real:'אסטרטגיה מאושרת'};
+let D = null, tab = 'pf';
+
+function show(t){ tab = t; document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  try { localStorage.setItem('lab-tab', t); } catch(e) {}
+  if (t === 'exp') chart(); window.scrollTo(0, 0); }
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+
+function render(){
+  const r = D.real;
+  $('v').textContent = ils(r.value_ils);
+  const ch = r.value_ils / r.start_ils - 1; $('vc').innerHTML = `<span class="${cls(ch)}">${pct(ch)}</span>`;
+  $('asof').textContent = `מחירים עד ${dm(D.latest_price_date)} · עודכן ${new Date(D.generated_at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · דולר ${D.usd_ils}`;
+  $('k1').textContent = ils(r.cash_ils);
+  $('k2').textContent = `${r.positions.length} מתוך ${r.feasibility?.max_positions_by_fees ?? '?'}`;
+  $('k3').textContent = ils(r.fees_ils);
+  $('pos').innerHTML = r.positions.length ? r.positions.map(p => `<div class="row"><div><div class="sym">${esc(p.symbol)}</div><div class="meta">${esc(p.qty)} מניות · ${usd(p.price_usd)} · סטופ ${p.stop_usd ? usd(p.stop_usd) : '<span class="pill r">אין</span>'}</div></div><div style="text-align:left"><b>${ils(p.value_ils)}</b><div class="${cls(p.pnl_pct||0)}">${pct(p.pnl_pct)}</div></div></div>`).join('')
+    : '<div class="empty">אין פוזיציות. הכל במזומן, וזה בסדר: המערכת עדיין בשלב הנייר.</div>';
+  $('trades').innerHTML = r.trades.length ? r.trades.map(t => `<div class="row"><div><span class="sym">${esc(t.symbol)}</span> <span class="pill">${t.side==='buy'?'קנייה':'מכירה'}</span><div class="meta">${esc((t.executed_at||'').slice(0,10))}${(t.note||'').startsWith('undo')?' · ביטול':''}</div></div><div>${esc(t.qty)} × ${usd(t.price_usd)}</div></div>`).join('') : '<div class="empty">עוד לא רשמת עסקאות.</div>';
+  $('recs').innerHTML = D.recommendations.length ? D.recommendations.map(x => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span><span class="sym">${esc(x.symbol)}</span> · ${ACT[x.action]||esc(x.action)} <span class="pill ${x.status==='vetoed'?'r':x.status==='approved_by_risk'?'g':''}">${ST[x.status]||esc(x.status)}</span></span><span class="meta">${x.is_real?'אמיתי':'נייר'} · ${dm(x.created_at)}</span></div>
+    ${x.stop?`<div class="meta">כניסה ${usd(x.entry_low)}–${usd(x.entry_high)} · סטופ ${usd(x.stop)} · ${ils(x.amount_ils)}</div>`:''}
+    <div class="checks">${(x.checks||[]).filter(c=>!c.passed||['planned_loss','cost_cap'].includes(c.rule)).map(c=>`<div>${c.passed?'✓':'✕'} ${RULE[c.rule]||esc(c.rule)}: ${esc(c.detail)}</div>`).join('')}</div>
+    <button class="back rep-open" data-sym="${esc(x.symbol)}" style="margin-top:6px">נימוק מלא</button></div>`).join('')
+    : '<div class="empty">עדיין אין המלצות. הן נוצרות רק כשהחוקר מעביר מניה לוועדה.</div>';
+  const q = D.queue?.candidates || [];
+  $('queue').innerHTML = q.length ? q.map(c => `<div class="row"><div><span class="sym">${esc(c.symbol)}</span><div class="meta">${esc(c.name||'')}</div></div><div class="meta">${usd(c.last_close_usd)} · חודש <span class="${cls(c.ret_1m||0)}">${pct(c.ret_1m)}</span></div></div>`).join('') : '<div class="empty">התור ריק.</div>';
+  $('reps').innerHTML = D.reports.length ? D.reports.map((x,i) => `<div class="row rep" tabindex="0" data-i="${i}"><div><span class="sym">${esc(x.symbol)}</span> <span class="pill">${AG[x.agent]||esc(x.agent)}</span>${x.escalate?' <span class="pill g">לוועדה</span>':''}<div class="meta">${esc(concl(x.body)).slice(0,120)}</div></div><div class="meta">${dm(x.date)}</div></div>`).join('') : '<div class="empty">אין עדיין דוחות.</div>';
+  document.querySelectorAll('.rep').forEach(el => { const o = () => openRep([D.reports[+el.dataset.i]]); el.addEventListener('click', o); el.addEventListener('keydown', e => e.key === 'Enter' && o()); });
+  document.querySelectorAll('.rep-open').forEach(el => el.addEventListener('click', () => { show('res'); openRep(D.reports.filter(r => r.symbol === el.dataset.sym).slice(0, 3)); }));
+  $('jobs').innerHTML = D.jobs.map(j => `<div class="row"><span>${esc(j.job)}</span><span>${j.status==='ok'?'<span class="pill g">תקין</span>':'<span class="pill r">'+esc(j.status)+'</span>'} <span class="meta">${esc((j.at||'').slice(5,16).replace('T',' '))}</span></span></div>`).join('');
+  const f = r.feasibility || {};
+  $('feas').innerHTML = `<div class="row"><span>הון אמיתי</span><b>${ils(f.capital_ils)}</b></div><div class="row"><span>מקסימום פוזיציות לפי עמלות</span><b>${esc(f.max_positions_by_fees)}</b></div><div class="row"><span>פוזיציה מינימלית (עלות עד 6%)</span><b>${usd(f.min_position_usd_for_cost_cap)}</b></div><div class="row"><span>קנייה מקסימלית עם סטופ 8%</span><b>${ils(f.max_buy_ils_with_8pct_stop)}</b></div>`;
+  if (tab === 'exp') chart();
+}
+
+function concl(body){ const m = (body||'').split('## מסקנה')[1]; return (m || body || '').trim().split('\n')[0]; }
+
+function md(body, host){ // tiny markdown: ## headings, - bullets, paragraphs; all as text
+  let ul = null;
+  for (const line of (body||'').split('\n')) {
+    const t = line.trim();
+    if (!t) { ul = null; continue; }
+    if (t.startsWith('#')) { ul = null; const h = document.createElement('h3'); h.textContent = t.replace(/^#+\s*/, ''); host.append(h); }
+    else if (/^[-*]\s/.test(t)) { if (!ul) { ul = document.createElement('ul'); host.append(ul); } const li = document.createElement('li'); li.textContent = t.slice(2); ul.append(li); }
+    else { ul = null; const p = document.createElement('p'); p.textContent = t; host.append(p); }
+  }
+}
+
+function openRep(list){
+  const v = $('repview'); v.innerHTML = ''; $('replist').style.display = 'none';
+  const back = document.createElement('button'); back.className = 'back'; back.textContent = '→ חזרה לרשימה';
+  back.onclick = () => { v.innerHTML = ''; $('replist').style.display = ''; }; v.append(back);
+  if (!list.length) { const p = document.createElement('div'); p.className = 'card empty'; p.textContent = 'לא נמצאו דוחות.'; v.append(p); }
+  for (const x of list) {
+    const c = document.createElement('div'); c.className = 'card';
+    const h = document.createElement('h2'); h.textContent = `${AG[x.agent]||x.agent} · ${x.symbol}`; c.append(h);
+    const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${x.date} · נתונים עד ${x.data_cutoff} · ביטחון ${({low:'נמוכה',medium:'בינונית',high:'גבוהה'})[x.confidence]||x.confidence||'?'}`; c.append(m);
+    if (x.recommendation) { const r = x.recommendation, b = document.createElement('p'); b.className = 'pill g'; b.textContent = `המלצה: ${ACT[r.action]||r.action}${r.stop?` · סטופ ${r.stop}$`:''}${r.expires_at?` · עד ${r.expires_at}`:''}`; c.append(b); }
+    const body = document.createElement('div'); body.className = 'body'; md(x.body, body); c.append(body);
+    if (x.facts?.length) {
+      const fh = document.createElement('h3'); fh.textContent = `מקורות ועובדות (${x.facts.length})`; c.append(fh);
+      for (const f of x.facts) {
+        const d = document.createElement('div'); d.className = 'fact';
+        const k = document.createElement('span'); k.className = 'pill' + (f.kind === 'fact' ? ' g' : f.kind === 'rumor' ? ' r' : ''); k.textContent = KIND[f.kind] || f.kind; d.append(k);
+        const s = document.createElement('span'); s.className = 'st'; s.textContent = f.statement; d.append(s);
+        const src = document.createElement('div'); src.className = 'meta';
+        if (/^https:\/\//.test(f.url)) { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = f.source; src.append(a); } else src.append(f.source);
+        src.append(` · ${({primary:'מקור ראשוני',secondary:'מקור משני',social:'רשת חברתית'})[f.source_quality]||''} ${f.published_at?'· '+f.published_at:''}`);
+        d.append(src); c.append(d);
+      }
+    }
+    v.append(c);
+  }
+  window.scrollTo(0, 0);
+}
+
+function chart(){
+  const svg = $('chart'); if (!D || !svg.clientWidth) return;
+  const W = svg.clientWidth, H = 230, S = [];
+  const col = {G:'#5b8fd9',C:'#1f7a4a',D:'#8a63c2',VOO:'#e8251a'};
+  for (const [k,p] of Object.entries(D.paper)) S.push({k, name:`${k} · ${p.name}`, h:p.history});
+  if (D.voo.length) S.push({k:'VOO', name:'VOO (מדד הייחוס)', h:D.voo});
+  const dates = [...new Set(S.flatMap(s => s.h.map(x => x[0])))].sort();
+  const vals = S.flatMap(s => s.h.map(x => (x[1]/10000-1)*100));
+  if (!dates.length) { svg.innerHTML = ''; return; }
+  const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
+  const x = d => 34 + (W - 44) * (dates.length > 1 ? dates.indexOf(d)/(dates.length-1) : .5);
+  const y = v => 10 + (H - 34) * (1 - (v - lo)/(hi - lo));
+  let out = `<line x1="34" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".25" stroke-dasharray="3 3"/>`;
+  out += `<text x="0" y="${y(hi)+4}">${hi.toFixed(0)}%</text><text x="0" y="${y(lo)}">${lo.toFixed(0)}%</text><text x="34" y="${H-4}">${esc(dm(dates[0]))}</text><text x="${W-40}" y="${H-4}">${esc(dm(dates.at(-1)))}</text>`;
+  for (const s of S) { const pts = s.h.map(([d,v]) => `${x(d).toFixed(1)},${y((v/10000-1)*100).toFixed(1)}`);
+    out += pts.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="${col[s.k]}" stroke-width="2.2"/>` : `<circle cx="${pts[0].split(',')[0]}" cy="${pts[0].split(',')[1]}" r="4" fill="${col[s.k]}"/>`; }
+  svg.setAttribute('direction','ltr'); svg.style.direction = 'ltr'; svg.style.color = 'var(--mute)'; svg.innerHTML = out;
+  const best = Math.max(...S.map(s => Math.abs(s.h.at(-1)[1]/10000-1)), .01);
+  $('legend').innerHTML = S.map(s => { const r = s.h.at(-1)[1]/10000-1; return `<div><span style="width:9.5em;color:${col[s.k]};font-weight:700">${esc(s.name)}</span><i style="width:${Math.max(2, Math.abs(r)/best*40)}%;background:${col[s.k]}"></i><b class="${cls(r)}">${pct(r)}</b></div>`; }).join('');
+  $('exph').textContent = `תיקי נייר מול VOO · שבוע ${Math.max(1, Math.ceil(dates.length/5))} מתוך 8`;
+}
+new ResizeObserver(() => tab === 'exp' && chart()).observe(document.body);
+
+const b64 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+let BLOB = null;
+async function decrypt(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', salt:b64(BLOB.salt), iterations:BLOB.iter}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(BLOB.iv)}, key, b64(BLOB.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function load(){
+  try { const r = await fetch('data.enc.json', {cache:'no-store'}); if (!r.ok) throw new Error(r.status); BLOB = await r.json(); }
+  catch (e) { $('msg').innerHTML = '<div class="err">אין חיבור לרשת ואין נתונים שמורים.</div>'; return; }
+  let pw = null; try { pw = localStorage.getItem('lab-pw'); } catch(e) {}
+  if (pw) { try { D = await decrypt(pw); render(); return; } catch(e) {} }
+  $('lock').classList.add('on'); $('pw').focus();
+}
+$('lock').addEventListener('submit', async e => {
+  e.preventDefault(); $('lockerr').textContent = 'פותח…';
+  try { D = await decrypt($('pw').value); }
+  catch (err) { $('lockerr').textContent = 'סיסמה שגויה.'; return; }
+  try { if ($('rem').checked) localStorage.setItem('lab-pw', $('pw').value); } catch(e) {}
+  $('lock').classList.remove('on'); $('pw').value = ''; $('lockerr').textContent = ''; render();
+});
+$('logout').addEventListener('click', () => { try { localStorage.removeItem('lab-pw'); } catch(e) {} location.reload(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+try { const t = localStorage.getItem('lab-tab'); if (t) show(t); } catch(e) {}
+load();
+}
+</script>
+</body>
+</html>
