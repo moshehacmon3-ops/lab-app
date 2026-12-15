@@ -40,7 +40,7 @@ h3{font-size:15px;margin:14px 0 4px}
 .sym{font-weight:700;font-size:16px}
 .pill{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--steel);color:var(--ink)}
 .pill.r{background:var(--red);color:#fff}.pill.g{background:#1f7a4a;color:#fff}
-nav{position:fixed;bottom:0;inset-inline:0;background:#16191c;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;bottom:0;inset-inline:0;background:#16191c;display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{background:none;border:0;color:#97a3ad;font:500 13px Heebo,sans-serif;padding:12px 2px 14px;min-height:56px;cursor:pointer}
 nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
 nav button:focus-visible{outline:2px solid #fff}
@@ -67,6 +67,12 @@ a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
 #join.on{display:flex}#join h2{font-size:30px;margin:0 0 6px}#join p{color:#97a3ad;margin:0 0 18px}
 #join input{font:16px Heebo,sans-serif;padding:14px;border-radius:12px;border:1px solid #3a4148;background:#22272c;color:#fff;width:100%;min-height:48px}
 #join button{margin-top:12px;font:700 16px Heebo,sans-serif;padding:14px;border:0;border-radius:12px;background:#e8251a;color:#fff;min-height:48px;cursor:pointer}
+.bub{border-radius:14px;padding:10px 12px;margin:8px 0;max-width:88%;white-space:normal;unicode-bidi:plaintext}
+.bub.q{background:#2a78c2;color:#fff;margin-inline-start:auto;margin-inline-end:0}
+.bub.a{background:var(--steel);margin-inline-end:auto}
+.bub .meta{color:inherit;opacity:.75}
+#ask{font:16px Heebo,sans-serif;width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px}
+.send{display:block;width:100%;margin-top:8px;font:700 16px Heebo,sans-serif;padding:13px;border:0;border-radius:12px;background:#2a78c2;color:#fff;min-height:48px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -108,6 +114,13 @@ a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
       <div class="card"><h2>דוחות מחקר</h2><div id="reps"></div></div>
     </div>
   </section>
+  <section id="t-chat">
+    <div class="card" id="apprcard" style="display:none"><h2>ממתין לאישור שלך</h2><div id="appr"></div><p class="meta">מאשרים או דוחים בכפתורים שנשלחו אליך בטלגרם. שום דבר לא משתנה בלי אישור שלך.</p></div>
+    <div class="card"><h2>צ'אט עם החוקרים</h2><div id="chatlog"></div></div>
+    <div class="card"><textarea id="ask" maxlength="1500" placeholder="שאלה לחוקרים, למשל: למה CME ברשימה? מה הסיכון בפוזיציה שלי?" aria-label="שאלה לחוקרים"></textarea>
+      <button class="send" id="asksend">שליחה דרך הטלגרם</button>
+      <p class="meta">הטלגרם ייפתח עם השאלה מוכנה, ולוחצים שם שליחה. החוקרים עונים פעמיים ביום, בסביבות 12:30 ו-20:30 (א'–ו'). התשובה מגיעה לטלגרם ומופיעה כאן בעדכון הבא. בקשה לשנות אסטרטגיה או כללים עוברת לאישור של משה.</p></div>
+  </section>
   <section id="t-exp">
     <div class="card"><h2 id="exph">תיקי נייר מול VOO</h2><p class="meta">כל תיק התחיל ב-10,000 ₪. 8 שבועות של מסחר על נייר לפני כסף אמיתי.</p><svg id="chart" width="100%" height="230"></svg><div id="legend" class="bars"></div></div>
   </section>
@@ -122,6 +135,7 @@ a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
   <button data-t="pf" class="on">תיק</button>
   <button data-t="rec">המלצות</button>
   <button data-t="res">מחקר</button>
+  <button data-t="chat">צ'אט</button>
   <button data-t="exp">ניסוי</button>
   <button data-t="sys">מערכת</button>
 </nav>
@@ -173,7 +187,24 @@ function render(){
   $('jobs').innerHTML = D.jobs.map(j => `<div class="row"><span>${esc(j.job)}</span><span>${j.status==='ok'?'<span class="pill g">תקין</span>':'<span class="pill r">'+esc(j.status)+'</span>'} <span class="meta">${esc((j.at||'').slice(5,16).replace('T',' '))}</span></span></div>`).join('');
   const f = r.feasibility || {};
   $('feas').innerHTML = `<div class="row"><span>הון אמיתי</span><b>${ils(f.capital_ils)}</b></div><div class="row"><span>מקסימום פוזיציות לפי עמלות</span><b>${esc(f.max_positions_by_fees)}</b></div><div class="row"><span>פוזיציה מינימלית (עלות עד 6%)</span><b>${usd(f.min_position_usd_for_cost_cap)}</b></div><div class="row"><span>קנייה מקסימלית עם סטופ 8%</span><b>${ils(f.max_buy_ils_with_8pct_stop)}</b></div>`;
+  renderChat();
   if (tab === 'exp') chart();
+}
+
+const QST = {pending:'ממתין לחוקרים',answered:'נענה',awaiting_owner:'ממתין לאישור של משה',approved:'אושר ונכנס למערכת',denied:'נדחה',failed:'נכשל'};
+function renderChat(){
+  const c = D.chat || {items:[]}, log = $('chatlog'); log.innerHTML = '';
+  if (!c.items.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'עוד לא שאלת. כתוב שאלה למטה.'; log.append(e); }
+  for (const it of c.items) {
+    const q = document.createElement('div'); q.className = 'bub q'; q.textContent = it.q;
+    const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${dm(it.asked_at)} · ${QST[it.status] || it.status}`; q.append(m); log.append(q);
+    if (it.answer) { const a = document.createElement('div'); a.className = 'bub a body'; md(it.answer, a);
+      if (it.change) { const p = document.createElement('p'); p.className = 'pill' + (it.status === 'approved' ? ' g' : it.status === 'denied' ? ' r' : ''); p.textContent = `בקשת שינוי: ${it.change} · ${QST[it.status] || ''}`; a.append(p); }
+      log.append(a); }
+  }
+  const ap = c.approvals || [];
+  $('apprcard').style.display = ap.length ? '' : 'none';
+  $('appr').innerHTML = ap.map(x => `<div class="row" style="display:block"><b>${esc(x.who)}</b>: ${esc(x.change || '')}<div class="meta">${esc(x.q).slice(0, 160)}</div></div>`).join('');
 }
 
 function concl(body){ const m = (body||'').split('## מסקנה')[1]; return (m || body || '').trim().split('\n')[0]; }
@@ -181,7 +212,7 @@ function concl(body){ const m = (body||'').split('## מסקנה')[1]; return (m 
 function md(body, host){ // tiny markdown: ## headings, - bullets, paragraphs; all as text
   let ul = null;
   for (const line of (body||'').split('\n')) {
-    const t = line.trim();
+    const t = line.trim().replace(/\*\*/g, '');
     if (!t) { ul = null; continue; }
     if (t.startsWith('#')) { ul = null; const h = document.createElement('h3'); h.textContent = t.replace(/^#+\s*/, ''); host.append(h); }
     else if (/^[-*]\s/.test(t)) { if (!ul) { ul = document.createElement('ul'); host.append(ul); } const li = document.createElement('li'); li.textContent = t.slice(2); ul.append(li); }
@@ -317,6 +348,11 @@ $('join').addEventListener('submit', async e => {
     $('joinerr').style.color = '#9be7a8';
     $('joinerr').textContent = 'נוצר. עכשיו לחץ על הכפתור הכחול ובטלגרם לחץ Start. הנתונים שלך יופיעו כאן תוך כשעה.';
   } catch (err) { $('joinerr').textContent = 'הדפדפן לא תומך בהצפנה הנדרשת.'; }
+});
+$('asksend').addEventListener('click', () => {
+  const t = $('ask').value.trim(); if (!t) { $('ask').focus(); return; }
+  window.open(`https://t.me/${BOT}?text=${encodeURIComponent(t.startsWith('@') ? ' ' + t : t)}`, '_blank', 'noopener');
+  $('ask').value = '';
 });
 $('logout').addEventListener('click', () => { try { localStorage.removeItem('lab-pw'); } catch(e) {} location.reload(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
