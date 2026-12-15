@@ -127,6 +127,7 @@ a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
   <section id="t-sys">
     <div class="card"><h2>בריאות המערכת</h2><div id="jobs"></div></div>
     <div class="card"><h2>מגבלות שהעמלות מכתיבות</h2><div id="feas"></div></div>
+    <div class="card"><h2>📖 מדריך</h2><div id="guide" style="white-space:pre-line;line-height:1.6"></div></div>
     <button class="back" id="logout" style="margin:8px 4px">נעילה ושכחת הסיסמה במכשיר</button>
     <p class="tip">להוספה למסך הבית: באייפון ב-Safari, שיתוף ← "הוסף למסך הבית". באנדרואיד ב-Chrome, תפריט ⋮ ← "התקן אפליקציה".</p>
   </section>
@@ -164,6 +165,7 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 function render(){
   const r = D.real;
   if (D.me) $('hello').textContent = `התיק של ${D.me}`;
+  if (D.guide) $('guide').innerHTML = esc(D.guide).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
   if (r.capital_set === false) { $('msg').innerHTML = '<div class="err">עוד לא הזנת הון התחלתי. שלח לבוט למשל /capital 5000</div>'; r.start_ils = r.start_ils || 1; }
   $('v').textContent = ils(r.value_ils);
   const ch = r.value_ils / r.start_ils - 1; $('vc').innerHTML = `<span class="${cls(ch)}">${pct(ch)}</span>`;
