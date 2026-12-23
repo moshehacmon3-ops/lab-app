@@ -15,263 +15,447 @@
 <meta name="theme-color" content="#16191c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>/* text size and colors before first paint */
+try{const h=document.documentElement,s=localStorage.getItem('lab-size'),t=localStorage.getItem('lab-theme');if(s)h.dataset.size=s;if(t)h.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#ffffff,#1f2327);--steel:light-dark(#d5dbe0,#2a3036);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#5b6670,#97a3ad);--red:#e8251a;--up:light-dark(#1f7a4a,#4cc483);--line:light-dark(#e3e7ea,#2c3238)}
+:root{color-scheme:light dark;font-size:106.25%;
+ --bg:light-dark(#edf0f3,#101316);--panel:light-dark(#fff,#1b1f23);--soft:light-dark(#f0f3f6,#252a30);--line:light-dark(#dfe4e9,#30363d);
+ --ink:light-dark(#10151a,#eef1f3);--mute:light-dark(#55606b,#a3aeb8);--act:light-dark(#1b5dbb,#84b5ff);--actbg:light-dark(#1b5dbb,#2a6fd0);
+ --up:light-dark(#14704a,#4cc483);--dn:light-dark(#c4281c,#ff8b7d);--warn:light-dark(#fff3d6,#3a2f14);--warnline:light-dark(#e0a100,#d9a521);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--ref:light-dark(#55606b,#a3aeb8);
+ --night:#16191c;--nav:62px}
+:root[data-size=l]{font-size:118.75%}:root[data-size=xl]{font-size:134%}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-header{background:#16191c;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
-header small{color:#97a3ad;font-size:13px}
-h1{font-size:15px;font-weight:500;margin:0 0 10px;color:#c9d1d8}
-.big{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
-.chg{font-size:17px;font-weight:700;margin-inline-start:8px}
-.up{color:var(--up)}.dn{color:var(--red)}
-header .up{color:#4cc483}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.kpi{background:#22272c;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:17px}.kpi span{font-size:12.5px;color:#97a3ad}
-main{max-width:760px;margin:0 auto;padding:0 12px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h2{font-size:1.18rem;line-height:1.3;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+a{color:var(--act)}
+main,.top>*{max-width:720px;margin-inline:auto}
+main{padding:0 14px}
+.top{background:var(--night);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.bar h1{font-size:1.06rem;font-weight:700}
+.icb{width:44px;height:44px;border:0;border-radius:12px;background:#262b30;color:#fff;display:grid;place-items:center;flex:none}
+.icb svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top :focus-visible,nav :focus-visible{outline-color:#fff}
+.hero{padding:6px 0 8px;--up:#4cc483;--dn:#ff8b7d;--mute:#a9b4bd;--line:#343b42;--ink:#fff;--panel:#262b30;--s1:#5ea2f2;--ref:#a9b4bd;color-scheme:dark}
+.big{font-size:2.9rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.sub{display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:700;font-size:1.06rem}
+.sub small{font-weight:400;font-size:.88rem;color:var(--mute)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.meta{color:var(--mute);font-size:.88rem}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 section{display:none}section.on{display:block}
-.card{background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}
-h2{font-size:18px;margin:0 0 8px;line-height:1.2}
-h3{font-size:15px;margin:14px 0 4px}
-.meta{color:var(--mute);font-size:13px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
-.row:first-of-type{border-top:0}
-.sym{font-weight:700;font-size:16px}
-.pill{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--steel);color:var(--ink)}
-.pill.r{background:var(--red);color:#fff}.pill.g{background:#1f7a4a;color:#fff}
-nav{position:fixed;bottom:0;inset-inline:0;background:#16191c;display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border:0;color:#97a3ad;font:500 13px Heebo,sans-serif;padding:12px 2px 14px;min-height:56px;cursor:pointer}
-nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
-nav button:focus-visible{outline:2px solid #fff}
-.bars div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
-.bars i{display:block;height:10px;border-radius:5px;background:var(--steel)}
-svg text{font:12px Heebo,sans-serif;fill:var(--mute)}
-.rep{cursor:pointer}.rep:focus-visible{outline:2px solid var(--red)}
-.body p,.body li{font-size:15.5px}.body ul{padding-inline-start:20px;margin:4px 0}
-.fact{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
-.fact .st{unicode-bidi:plaintext;display:block}
-a{color:light-dark(#1f5fbf,#7fb2ff);word-break:break-all}
-.back{background:var(--steel);border:0;border-radius:10px;padding:10px 14px;font:500 15px Heebo,sans-serif;color:var(--ink);min-height:44px;cursor:pointer}
-.empty{color:var(--mute);padding:8px 0}
-.err{background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin:12px 0}
-.checks div{font-size:13.5px;padding:2px 0}
-.tip{font-size:13px;color:var(--mute);margin:14px 4px}
-#lock{position:fixed;inset:0;background:#16191c;color:#fff;display:none;flex-direction:column;justify-content:center;padding:24px;z-index:9}
-#lock.on{display:flex}#lock h2{font-size:30px;margin:0 0 6px}#lock p{color:#97a3ad;margin:0 0 18px}
-#lock input{font:16px Heebo,sans-serif;padding:14px;border-radius:12px;border:1px solid #3a4148;background:#22272c;color:#fff;width:100%;min-height:48px}
-#lock button{margin-top:12px;font:700 16px Heebo,sans-serif;padding:14px;border:0;border-radius:12px;background:#e8251a;color:#fff;min-height:48px;cursor:pointer}
-#lock label{display:flex;gap:8px;align-items:center;margin-top:12px;color:#c9d1d8;font-size:14px}#lock label input{width:auto;min-height:0}
-#lockerr,#joinerr{color:#ff8a80;min-height:22px;margin-top:8px}
-#join{position:fixed;inset:0;background:#16191c;color:#fff;display:none;flex-direction:column;justify-content:center;padding:24px;z-index:10}
-#join.on{display:flex}#join h2{font-size:30px;margin:0 0 6px}#join p{color:#97a3ad;margin:0 0 18px}
-#join input{font:16px Heebo,sans-serif;padding:14px;border-radius:12px;border:1px solid #3a4148;background:#22272c;color:#fff;width:100%;min-height:48px}
-#join button{margin-top:12px;font:700 16px Heebo,sans-serif;padding:14px;border:0;border-radius:12px;background:#e8251a;color:#fff;min-height:48px;cursor:pointer}
-.bub{border-radius:14px;padding:10px 12px;margin:8px 0;max-width:88%;white-space:normal;unicode-bidi:plaintext}
-.bub.q{background:#2a78c2;color:#fff;margin-inline-start:auto;margin-inline-end:0}
-.bub.a{background:var(--steel);margin-inline-end:auto}
-.bub .meta{color:inherit;opacity:.75}
-#ask{font:16px Heebo,sans-serif;width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px}
-.send{display:block;width:100%;margin-top:8px;font:700 16px Heebo,sans-serif;padding:13px;border:0;border-radius:12px;background:#2a78c2;color:#fff;min-height:48px;cursor:pointer}
+.card{background:var(--panel);border-radius:18px;padding:16px;margin:14px 0}
+.card>h2+*{margin-top:8px}
+.warn{background:var(--warn);border:1.5px solid var(--warnline)}
+.warn .btn{margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 16px;border:0;border-radius:14px;background:var(--actbg);color:#fff;font-weight:700;text-decoration:none;text-align:center}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btns{display:flex;gap:8px;margin-top:12px}.warn .btns .btn{margin-top:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.row>.n{flex:none}.row .end{text-align:left;flex:none}
+.sym{font-weight:700;font-size:1.06rem;unicode-bidi:isolate}
+.pill{display:inline-block;font-size:.82rem;font-weight:500;border-radius:8px;padding:1px 9px;background:var(--soft);color:var(--ink)}
+.pill.g{background:#14704a;color:#fff}.pill.r{background:#b3251a;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:14px 0 12px;padding:0;list-style:none}
+.steps li{padding-inline:10px 4px;border-inline-start:3px solid var(--s1);font-size:.82rem;line-height:1.3;color:var(--mute)}
+.steps li.z{border-color:var(--line)}
+.steps b{display:block;font-size:1.5rem;line-height:1.2;color:var(--ink)}
+details>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details>summary::-webkit-details-marker{display:none}
+.more>summary{color:var(--act);font-weight:500}
+summary .chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.hold{border-top:1px solid var(--line)}.hold:first-child{border-top:0}
+.hold summary{padding:12px 0;align-items:center}
+.hold .main{flex:1}
+.hold .share{height:6px;border-radius:3px;background:var(--soft);margin-top:8px;overflow:hidden}.hold .share i{display:block;height:100%;border-radius:3px;background:var(--s1)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:4px 0 14px;font-size:.94rem;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:left;font-weight:500}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;min-height:44px;font-weight:500;padding:4px 6px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--panel);font-weight:700;box-shadow:0 1px 3px #0003}
+#t-res>.seg{background:light-dark(#dde3e8,#1b1f23);margin-top:14px}#t-res>.seg button[aria-pressed=true]{background:light-dark(#fff,#30363d)}
+.field{display:block;margin-top:12px;font-weight:500}
+.field input,textarea{display:block;width:100%;margin-top:4px;min-height:50px;padding:10px 14px;border:1px solid light-dark(#8a96a1,#66717c);border-radius:14px;background:var(--panel);font-size:max(1rem,16px)}
+textarea{min-height:104px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bad{color:var(--dn);font-weight:500;min-height:1.6em;margin-top:6px}
+.rep{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:14px 0}
+.day+.rep{border-top:0}
+.day{font-size:.92rem;font-weight:700;color:var(--mute);margin-top:16px}.day:first-child{margin-top:0}
+.rep p{margin-top:4px;font-size:.96rem}
+.rep .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.body p,.body ul{margin:8px 0}.body ul{padding-inline-start:20px}.body li{margin:5px 0}.body p,.body li{overflow-wrap:anywhere}.body h3{margin-top:14px}
+.concl{font-size:1.12rem;font-weight:500;line-height:1.5}
+.sec{border-top:1px solid var(--line)}.sec>summary{font-weight:700;min-height:52px}.sec>.body{padding-bottom:10px}
+.fact{border-top:1px solid var(--line);padding:10px 0;font-size:.94rem}.fact .st{unicode-bidi:plaintext;display:block;margin:4px 0}.fact a{overflow-wrap:anywhere}
+.qa{border-top:1px solid var(--line)}.qa:first-child{border-top:0}
+.qa summary{padding:12px 0}.qa .q{font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qa[open] .q{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{border:1px solid var(--line);background:var(--soft);border-radius:22px;min-height:44px;padding:6px 14px;text-align:start}
+.plot{position:relative;direction:ltr;touch-action:pan-y;margin-top:10px}
+.plot svg{display:block;width:100%;overflow:visible}.plot text{font:500 12px Heebo,sans-serif;fill:var(--mute)}
+.tt{position:absolute;top:0;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:.84rem;direction:rtl;white-space:nowrap;box-shadow:0 4px 16px #0004;z-index:2}
+.tt div,.leg div{display:flex;align-items:center;gap:7px}
+.key{flex:none;width:18px;height:0;border-top:3px solid}.key.d{border-top-style:dashed}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-weight:400}th{color:var(--mute);border-top:0}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--night);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:auto}
+nav button{background:none;border:0;color:#a9b4bd;font-size:12.5px;font-weight:500;min-height:var(--nav);padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2;position:relative}
+nav button.on{color:#fff;font-weight:700}nav button.on::before{content:"";position:absolute;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:#fff}
+nav .dot{position:absolute;top:6px;inset-inline-start:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:#e0a100;color:#16191c;font-size:12px;font-weight:700;line-height:18px;padding:0 4px}
+.gate{position:fixed;inset:0;background:var(--night);color:#fff;display:none;z-index:9;overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));color-scheme:dark;--act:#9cc4ff}
+.gate.on{display:flex}.gate>div{width:100%;max-width:420px;margin:auto}
+.gate h2{font-size:1.8rem;font-weight:800}.gate p{color:#b6c0c9;margin:6px 0 8px}
+.gate .field input{background:#22272c;border-color:#7b8792;color:#fff}
+.gate .btn{margin-top:18px}.gate .alt{display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:10px}
+.gate .bad{color:#ff9c90}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px;accent-color:#5ea2f2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<form id="lock"><h2>מעבדת ההשקעות</h2><p>הנתונים מוצפנים. כל אחד נכנס עם הסיסמה שלו ורואה רק את התיק שלו.</p>
-<input id="pw" type="password" autocomplete="current-password" placeholder="סיסמה" aria-label="סיסמה">
-<label><input id="rem" type="checkbox" checked> לזכור במכשיר הזה</label>
-<button type="submit">פתיחה</button><div id="lockerr"></div>
-<a href="#join" id="tojoin" style="color:#c9d1d8;margin-top:18px;text-align:center">משתמש חדש או מכשיר חדש? הרשמה</a></form>
-<form id="join"><h2>הרשמה</h2><p>בחר סיסמה משלך. היא נשארת רק בטלפון הזה ולא נשלחת לאף אחד. אחר כך שלח את ההרשמה לבוט מהטלגרם שלך, כדי שנדע שזה אתה.</p>
-<input id="jpw" type="password" autocomplete="new-password" placeholder="סיסמה חדשה (לפחות 10 תווים)" aria-label="סיסמה חדשה">
-<input id="jpw2" type="password" autocomplete="new-password" placeholder="שוב את הסיסמה" aria-label="אימות סיסמה" style="margin-top:10px">
-<input id="jcap" type="number" inputmode="numeric" min="100" step="1" placeholder="כמה כסף אמיתי בתיק (₪)" aria-label="הון התחלתי בשקלים" style="margin-top:10px">
-<button type="submit">יצירה</button><div id="joinerr"></div>
-<a id="jsend" class="btn" style="display:none;margin-top:12px;text-align:center;font:700 16px Heebo,sans-serif;padding:14px;border-radius:12px;background:#2a78c2;color:#fff;text-decoration:none">שלח לבוט בטלגרם</a>
-<a href="#" id="tolock" style="color:#c9d1d8;margin-top:18px;text-align:center">יש לי כבר סיסמה</a></form>
-<header>
-  <h1>מעבדת ההשקעות · <span id="hello">התיק האמיתי</span></h1>
-  <div><span class="big" id="v">טוען…</span><span class="chg" id="vc"></span></div>
-  <small id="asof">טוען…</small>
-  <div class="kpis">
-    <div class="kpi"><b id="k1">–</b><span>מזומן</span></div>
-    <div class="kpi"><b id="k2">–</b><span>פוזיציות (מקסימום לפי עמלות)</span></div>
-    <div class="kpi"><b id="k3">–</b><span>עמלות עד היום</span></div>
+<form id="lock" class="gate"><div><h2>מעבדת ההשקעות</h2><p>כל אחד נכנס עם הסיסמה שלו ורואה רק את התיק שלו.</p>
+<label class="field">סיסמה<input id="pw" type="password" autocomplete="current-password"></label>
+<label class="chk"><input id="show" type="checkbox"> להציג את הסיסמה</label>
+<label class="chk"><input id="rem" type="checkbox" checked> לזכור אותי במכשיר הזה</label>
+<button class="btn" type="submit">כניסה</button><div id="lockerr" class="bad" role="alert"></div>
+<a href="#join" id="tojoin" class="alt">משתמש חדש או מכשיר חדש? להרשמה</a></div></form>
+<form id="join" class="gate" style="z-index:10"><div><h2>הרשמה</h2><p>בוחרים סיסמה, והיא נשארת רק בטלפון הזה. אחר כך שולחים את ההרשמה לבוט מהטלגרם שלך, כדי שנדע שזה אתה.</p>
+<label class="field">סיסמה חדשה (לפחות 10 תווים)<input id="jpw" type="password" autocomplete="new-password"></label>
+<label class="field">שוב את הסיסמה<input id="jpw2" type="password" autocomplete="new-password"></label>
+<label class="field">כמה כסף אמיתי בתיק (₪)<input id="jcap" type="number" inputmode="numeric" min="100" step="1"></label>
+<button class="btn" type="submit">יצירה</button><div id="joinerr" class="bad" role="alert"></div>
+<a id="jsend" class="btn" style="display:none">שליחה לבוט בטלגרם</a>
+<a href="#" id="tolock" class="alt">יש לי כבר סיסמה</a></div></form>
+<header class="top">
+  <div class="bar"><h1 id="title">מעבדת ההשקעות</h1>
+    <button class="icb" id="gear" aria-label="מערכת והגדרות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+  <div class="hero" id="hero">
+    <div class="meta" id="hello">התיק האמיתי</div>
+    <div class="big n" id="v">טוען…</div>
+    <div class="sub" id="chg"></div>
+    <div id="hplot"></div>
+    <div class="meta" id="asof" style="margin-top:8px"></div>
   </div>
 </header>
 <main>
   <div id="msg"></div>
-  <section id="t-pf" class="on">
-    <div class="card"><h2>פוזיציות</h2><div id="pos"></div></div>
-    <div class="card"><h2>עסקאות שרשמת</h2><div id="trades"></div><p class="meta">רושמים בטלגרם: /buy SYMBOL כמות מחיר</p></div>
+  <section id="t-home" class="on">
+    <div id="todo"></div>
+    <div class="card" id="buycard"></div>
+    <div class="card" id="whycard"></div>
+    <div class="card"><h2>המחקר האחרון</h2><div id="lastreps"></div></div>
   </section>
-  <section id="t-rec">
-    <div class="card"><h2>המלצות</h2><div id="recs"></div></div>
+  <section id="t-pf">
+    <div class="card"><h2>מה יש בתיק</h2><p class="meta">לחיצה על שורה פותחת פרטים.</p><div id="pos"></div></div>
+    <div class="card"><h2>רישום פעולה שביצעת ב-IBI</h2><p class="meta">האפליקציה לא קונה ולא מוכרת. היא רק רושמת, דרך הבוט בטלגרם.</p>
+      <form id="trade" novalidate>
+        <div class="seg" role="group" aria-label="סוג הפעולה"><button type="button" data-k="buy" aria-pressed="true">קנייה</button><button type="button" data-k="sell" aria-pressed="false">מכירה</button><button type="button" data-k="stop" aria-pressed="false">מחיר יציאה</button></div>
+        <label class="field">סימול המניה<input id="tsym" list="tsyms" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="NVDA" dir="ltr"></label><datalist id="tsyms"></datalist>
+        <div class="two"><label class="field" id="tqw">כמות<input id="tqty" inputmode="decimal" autocomplete="off" dir="ltr"></label>
+        <label class="field">מחיר בדולרים<input id="tpx" inputmode="decimal" autocomplete="off" dir="ltr"></label></div>
+        <div class="bad" id="terr" role="alert"></div>
+        <button class="btn" type="submit">המשך לשליחה בטלגרם</button></form></div>
+    <div class="card"><h2>פעולות שנרשמו</h2><div id="trades"></div></div>
   </section>
   <section id="t-res">
-    <div id="repview"></div>
-    <div id="replist">
-      <div class="card"><h2>בתור למחקר הבא</h2><div id="queue"></div></div>
-      <div class="card"><h2>דוחות מחקר</h2><div id="reps"></div></div>
-    </div>
+    <div class="seg" id="resseg" role="group" aria-label="מה להציג"><button data-k="recs" aria-pressed="false">המלצות</button><button data-k="reps" aria-pressed="true">דוחות מחקר</button></div>
+    <div id="p-recs" hidden></div>
+    <div id="p-reps"><div class="card" id="reps"></div><div class="card"><h2>הבאות בתור למחקר</h2><div id="queue"></div></div></div>
   </section>
+  <section id="t-rep"><div id="repview"></div></section>
   <section id="t-chat">
-    <div class="card" id="apprcard" style="display:none"><h2>ממתין לאישור שלך</h2><div id="appr"></div><p class="meta">מאשרים או דוחים בכפתורים שנשלחו אליך בטלגרם. השינוי נכנס רק אם כולם מאשרים, וכל אחד יכול לדחות.</p></div>
-    <div class="card"><h2>צ'אט עם החוקרים</h2><div id="chatlog"></div></div>
-    <div class="card"><textarea id="ask" maxlength="1500" placeholder="שאלה לחוקרים, למשל: למה CME ברשימה? מה הסיכון בפוזיציה שלי?" aria-label="שאלה לחוקרים"></textarea>
-      <button class="send" id="asksend">שליחה דרך הטלגרם</button>
-      <p class="meta">הטלגרם ייפתח עם השאלה מוכנה, ולוחצים שם שליחה. החוקרים עונים פעמיים ביום, בסביבות 12:30 ו-20:30 (א'–ו'). התשובה מגיעה לטלגרם ומופיעה כאן בעדכון הבא. בקשה לשנות אסטרטגיה נבדקת קודם על ידי החוקרים, ונכנסת רק אם כל המשתתפים מאשרים.</p></div>
+    <div id="appr"></div>
+    <div class="card"><h2><label for="ask">שאלה לחוקרים</label></h2>
+      <div><textarea id="ask" maxlength="1500" placeholder="מה תרצה לדעת?"></textarea></div>
+      <div class="chips" id="chips"></div>
+      <button class="btn" id="asksend" style="margin-top:12px">שליחה בטלגרם</button>
+      <p class="meta" style="margin-top:10px">הטלגרם ייפתח עם השאלה מוכנה, ונשאר רק ללחוץ שם על שליחה. עונים פעמיים ביום, בסביבות 12:30 ו-20:30, בימים א'–ו'.</p></div>
+    <div class="card"><h2>השאלות שלך</h2><div id="chatlog"></div></div>
   </section>
   <section id="t-exp">
-    <div class="card"><h2 id="exph">תיקי נייר מול VOO</h2><p class="meta">כל תיק התחיל ב-10,000 ₪. 8 שבועות של מסחר על נייר לפני כסף אמיתי.</p><svg id="chart" width="100%" height="230"></svg><div id="legend" class="bars"></div></div>
+    <div class="card"><h2 id="exph">מסחר על נייר</h2><p class="meta">כאן שיטות מתחרות בכסף מדומה. כל תיק התחיל ב-10,000 ₪. שיטה תעבור לכסף אמיתי רק אם תנצח את קרן המדד VOO לאורך זמן, ורק באישור שלכם.</p><div id="pplot"></div></div>
+    <div class="card"><h2>איך כל שיטה עובדת</h2><div id="methods"></div></div>
   </section>
   <section id="t-sys">
-    <div class="card"><h2>בריאות המערכת</h2><div id="jobs"></div></div>
-    <div class="card"><h2>מגבלות שהעמלות מכתיבות</h2><div id="feas"></div></div>
-    <div class="card"><h2>📖 מדריך</h2><div id="guide" style="white-space:pre-line;line-height:1.6"></div></div>
-    <button class="back" id="logout" style="margin:8px 4px">נעילה ושכחת הסיסמה במכשיר</button>
-    <p class="tip">להוספה למסך הבית: באייפון ב-Safari, שיתוף ← "הוסף למסך הבית". באנדרואיד ב-Chrome, תפריט ⋮ ← "התקן אפליקציה".</p>
+    <div class="card"><h2>תצוגה</h2>
+      <div class="field" id="szl">גודל הטקסט</div><div class="seg" id="size" role="group" aria-labelledby="szl"><button data-k="">רגיל</button><button data-k="l">גדול</button><button data-k="xl">גדול מאוד</button></div>
+      <div class="field" id="thl">צבעים</div><div class="seg" id="theme" role="group" aria-labelledby="thl"><button data-k="">כמו בטלפון</button><button data-k="light">בהיר</button><button data-k="dark">כהה</button></div></div>
+    <div class="card"><h2>מצב המערכת</h2><div id="jobs"></div></div>
+    <div class="card"><h2>מגבלות הקנייה שלך</h2><div id="feas"></div></div>
+    <div class="card"><details class="sec" style="border:0"><summary>המדריך המלא<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="guide" style="white-space:pre-line"></div></details>
+      <details class="sec"><summary>הוספה למסך הבית<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="body"><p>באייפון, בספארי: לוחצים על שיתוף ואז על "הוסף למסך הבית".</p><p>באנדרואיד, בכרום: פותחים את התפריט ⋮ ובוחרים "התקן אפליקציה".</p></div></details></div>
+    <button class="btn ghost" id="logout" style="background:var(--panel)">יציאה ומחיקת הסיסמה מהמכשיר</button>
   </section>
 </main>
-<nav>
-  <button data-t="pf" class="on">תיק</button>
-  <button data-t="rec">המלצות</button>
-  <button data-t="res">מחקר</button>
-  <button data-t="chat">צ'אט</button>
-  <button data-t="exp">מסחר על נייר</button>
-  <button data-t="sys">מערכת</button>
-</nav>
+<nav aria-label="ניווט ראשי"><div>
+  <button data-t="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
+  <button data-t="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V4.5h6V7M3.5 12.5h17"/></svg>תיק</button>
+  <button data-t="res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>מחקר</button>
+  <button data-t="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4.500 4v-4H4z"/></svg>צ'אט<span class="dot" id="dot" hidden></span></button>
+  <button data-t="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l3.500-4 3 2.500L20 7"/></svg>מסחר על נייר</button>
+</div></nav>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ils = x => (x == null ? '–' : Math.round(x).toLocaleString('he-IL') + ' ₪');
-const pct = x => x == null ? '' : '⁦' + (x >= 0 ? '+' : '') + (x * 100).toFixed(1) + '%⁩';
-const cls = x => x >= 0 ? 'up' : 'dn';
-const usd = x => x == null ? '–' : '⁦' + Number(x).toFixed(2) + '$⁩';
-const dm = d => d ? `${+d.slice(8,10)}/${+d.slice(5,7)}` : '';
-const ACT = {buy:'קנייה',add:'הגדלה',sell:'מכירה',trim:'הקטנה',hold:'להחזיק',wait:'להמתין',avoid:'להימנע',paper_only:'נייר בלבד'};
-const ST = {proposed:'הוצעה',approved_by_risk:'אושרה',vetoed:'נחסמה',executed_by_owner:'בוצעה',declined_by_owner:'דחית',expired:'פגה'};
-const AG = {researcher:'חוקר',critic:'מבקר',manager:'מנהל'};
+const L = s => '\u2066' + s + '\u2069';            // keep numbers and signs left-to-right inside Hebrew
+const sign = x => x > 0 ? '+' : x < 0 ? '−' : '';
+const ils = x => x == null ? '–' : L(Math.round(x).toLocaleString('en-US') + ' ₪');
+const dils = x => x == null ? '–' : L(sign(Math.round(x)) + Math.abs(Math.round(x)).toLocaleString('en-US') + ' ₪');
+const pct = x => x == null ? '–' : L(sign(+(x * 100).toFixed(1)) + Math.abs(x * 100).toFixed(1) + '%');
+const usd = x => x == null ? '–' : L('$' + Number(x).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits: Math.abs(x) < 1 ? 4 : 2}));
+const cls = x => x > 0 ? 'up' : x < 0 ? 'dn' : '';
+const dm = d => d ? `${+d.slice(8,10)}.${+d.slice(5,7)}` : '';
+const dayName = d => new Date(d + 'T12:00').toLocaleDateString('he-IL', {weekday:'long'}) + ', ' + dm(d);
+const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const ACT = {buy:'קנייה',add:'הגדלה',sell:'מכירה',trim:'הקטנה',hold:'להחזיק',wait:'להמתין',avoid:'להימנע',paper_only:'על הנייר בלבד'};
+const ST = {proposed:'בבדיקה',approved_by_risk:'עברה את הבדיקות',vetoed:'נחסמה בבדיקות הסיכון',executed_by_owner:'בוצעה',declined_by_owner:'דחית',expired:'פג התוקף'};
+const AG = {researcher:'חוקר',critic:'מבקר',manager:'מנהל הוועדה'};
 const KIND = {fact:'עובדה',forecast:'תחזית',opinion:'דעה',rumor:'שמועה'};
-const RULE = {data_fresh:'נתונים עדכניים',devils_advocate:'מבקר עצמאי',drawdown_halt:'עצירה בירידה',capital_cap:'תקרת הון',no_leverage:'בלי מינוף',min_cash:'מזומן מינימלי',cost_cap:'עלות קנייה ומכירה',position_count:'מספר פוזיציות',sector_cap:'ריכוז בסקטור',stop_defined:'סטופ מוגדר',planned_loss:'הפסד מתוכנן',strategy_approved_for_real:'אסטרטגיה מאושרת'};
-let D = null, tab = 'pf';
+const RULE = {data_fresh:'נתונים עדכניים',devils_advocate:'בדיקת המבקר',drawdown_halt:'עצירה אחרי ירידה',capital_cap:'תקרת הון',no_leverage:'בלי הלוואות',min_cash:'מזומן מינימלי',cost_cap:'עלות קנייה ומכירה',position_count:'מספר החזקות',sector_cap:'ריכוז בתחום אחד',stop_defined:'מחיר יציאה מוגדר',planned_loss:'ההפסד המרבי',strategy_approved_for_real:'שיטה שאושרה לכסף אמיתי'};
+const JOB = {prices:'מחירי מניות',fx:'שער הדולר',macro:'נתוני כלכלה',filings:'דיווחי חברות',universe:'רשימת המניות',paper:'תיקי הנייר',queue:'בחירת מניות למחקר',ingest:'קליטת הדוחות'};
+const NICK = {VOO:'קרן מדד S&P 500',QQQ:'קרן מדד נאסד"ק 100',SMH:'קרן מניות שבבים',BTC:'קרן ביטקוין של Grayscale'};
+const METHOD = {G:'קונה את קרן המדד VOO ומחזיק. זה קו ההשוואה הפשוט, כולל עמלות.',C:'קונה מניות שעלו חזק בחודשים האחרונים. כשאף מניה לא מתאימה, הכסף נשאר במזומן.',D:'קונה מניות חזקות אחרי ירידה חדה וקצרה.'};
+const TITLES = {pf:'התיק שלי',res:'מחקר והמלצות',rep:'דוח מחקר',chat:'צ\'אט עם החוקרים',exp:'מסחר על נייר',sys:'מערכת'};
+const TABS = ['home','pf','res','chat','exp','sys'];
+let D = null, tab = 'home', loadedAt = 0, repLimit = 12;
+const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e) {} };
+const bot = t => window.open(`https://t.me/${BOT}` + (t ? `?text=${encodeURIComponent(t)}` : ''), '_blank', 'noopener');
+const press = (host, k) => host.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 
-function show(t){ tab = t; document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  try { localStorage.setItem('lab-tab', t); } catch(e) {}
-  if (t === 'exp') chart(); window.scrollTo(0, 0); }
+// ---------- navigation: the phone's back gesture returns to the previous screen ----------
+function paint(t){ tab = t;
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
+  const lit = t === 'rep' ? 'res' : t;
+  document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.t === lit; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  $('hero').hidden = t !== 'home'; $('title').textContent = TITLES[t] || 'מעבדת ההשקעות';
+  if (t !== 'rep') store('lab-tab', t);
+  charts(); window.scrollTo(0, 0); }
+function show(t, extra){ if (t === tab && !extra) { window.scrollTo(0, 0); return; } history.pushState({t, ...extra}, ''); paint(t); }
+window.addEventListener('popstate', e => { const s = e.state || {t:'home'}; if (s.rep && D) fillRep(s.rep); if (s.seg) resSeg(s.seg); paint(s.t || 'home'); });
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+$('gear').addEventListener('click', () => show('sys'));
+function resSeg(k){ press($('resseg'), k); $('p-recs').hidden = k !== 'recs'; $('p-reps').hidden = k !== 'reps'; }
+$('resseg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) resSeg(b.dataset.k); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b || !D) return; const g = b.dataset.go;
+  if (g === 'bot') bot(); else if (g === 'recs' || g === 'reps') { resSeg(g); show('res'); }
+  else if (g.startsWith('rep:')) openRep(g.slice(4).split('|')); else if (g === 'morereps') { repLimit += 20; reports(); }
+  else if (g.startsWith('stop:')) { kind('stop'); $('tsym').value = g.slice(5); $('tpx').value = ''; $('trade').scrollIntoView({block:'center'}); $('tpx').focus({preventScroll:true}); }
+  else show(g); });
+
+// ---------- line chart: crosshair, one tooltip for every series, and a table with the same numbers ----------
+function lineChart(host, {labels, series, fmt, height = 150, table = true}){
+  const open = host.querySelector('details')?.open;
+  host.innerHTML = `<div class="plot"></div><div class="leg"></div>${table ? `<details class="more"><summary>הנתונים בטבלה${chev}</summary><div style="overflow-x:auto"><table></table></div></details>` : ''}`;
+  if (open) host.querySelector('details').open = true;
+  const plot = host.firstChild, W = plot.clientWidth, H = height; if (!W || !labels.length) return;
+  const all = series.flatMap(s => s.v).filter(v => v != null); let lo = Math.min(...all), hi = Math.max(...all); if (hi === lo) { hi += 1; lo -= 1; }
+  const P = {l:4, r:10, t:20, b:22}, x = i => P.l + (W - P.l - P.r) * (labels.length > 1 ? i / (labels.length - 1) : .5), y = v => P.t + (H - P.t - P.b) * (1 - (v - lo) / (hi - lo));
+  // each scale label sits at the end where the lines are farther from it, so it never covers them
+  const near = (v, i) => Math.min(...series.map(s => s.v[i] == null ? Infinity : Math.abs(s.v[i] - v)));
+  const label = v => { const right = near(v, 0) < near(v, labels.length - 1); return `<text x="${right ? W : 0}" y="${y(v) - 6}"${right ? ' text-anchor="end"' : ''}>${esc(fmt(v))}</text>`; };
+  let g = `<line x1="0" x2="${W}" y1="${y(hi)}" y2="${y(hi)}" stroke="var(--line)"/><line x1="0" x2="${W}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--line)"/>
+    ${label(hi)}${label(lo)}<text x="0" y="${H - 3}">${esc(labels[0])}</text><text x="${W}" y="${H - 3}" text-anchor="end">${esc(labels.at(-1))}</text>`;
+  for (const s of series) { const pts = s.v.map((v, i) => v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean);
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="2 6"' : ''}/>`;
+    const [cx, cy] = pts.at(-1).split(','); if (!s.dash) g += `<circle cx="${cx}" cy="${cy}" r="5" fill="${s.c}" stroke="var(--dot,var(--panel))" stroke-width="2"/>`; }
+  plot.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map(s => `${s.n}: ${fmt(s.v.at(-1))}`).join(', '))}">${g}<line class="ch" y1="${P.t}" y2="${H - P.b}" stroke="var(--mute)" hidden/></svg><div class="tt" hidden></div>`;
+  const tt = plot.querySelector('.tt'), ch = plot.querySelector('.ch');
+  const key = s => `<span class="key ${s.dash ? 'd' : ''}" style="border-color:${s.c}"></span>`;
+  const move = e => { const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(labels.length - 1, Math.round((e.clientX - r.left - P.l) / (W - P.l - P.r) * (labels.length - 1))));
+    ch.removeAttribute('hidden'); ch.setAttribute('x1', x(i)); ch.setAttribute('x2', x(i)); tt.hidden = false;
+    tt.innerHTML = `<span class="meta">${esc(labels[i])}</span>` + series.map(s => `<div>${key(s)}<b class="n">${esc(fmt(s.v[i]))}</b> ${esc(s.n)}</div>`).join('');
+    tt.style.left = Math.max(0, Math.min(W - tt.offsetWidth, x(i) - tt.offsetWidth / 2)) + 'px'; };
+  plot.addEventListener('pointerdown', move); plot.addEventListener('pointermove', move);
+  plot.addEventListener('pointerleave', () => { tt.hidden = true; ch.setAttribute('hidden', ''); });
+  host.querySelector('.leg').innerHTML = series.map(s => `<div>${key(s)}<span>${esc(s.n)}</span> <b class="n">${esc(fmt(s.v.at(-1)))}</b></div>`).join('');
+  if (table) host.querySelector('table').innerHTML = `<tr><th>יום</th>${series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>` + labels.map((l, i) => `<tr><td>${esc(l)}</td>${series.map(s => `<td class="n">${esc(fmt(s.v[i]))}</td>`).join('')}</tr>`).reverse().join('');
+}
+function charts(){ if (!D) return;
+  if (tab === 'home') { const p = D.real.daily?.points || []; $('hplot').hidden = p.length < 2;
+    if (p.length > 1) lineChart($('hplot'), {labels:p.map(q => q.start ? 'התחלה' : dm(q.date)), fmt:ils, table:false, series:[{n:'התיק שלך', c:'var(--s1)', v:p.map(q => q.value)}, {n:'אותו סכום ב-VOO', c:'var(--ref)', dash:1, v:p.map(q => q.voo)}]}); }
+  if (tab === 'exp') paperChart(); }
+let lastW = 0; new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; charts(); } }).observe(document.body);
+
+// ---------- screens ----------
+const concl = body => { const m = (body || '').split('## מסקנה')[1]; return (m || body || '').trim().split('\n').find(l => l.trim() && !l.startsWith('#'))?.replace(/\*\*/g, '').trim() || ''; };
+function verdict(x){ if (x.recommendation) return [ACT[x.recommendation.action] || x.recommendation.action, ['buy','add'].includes(x.recommendation.action) ? 'g' : ''];
+  if (x.agent !== 'researcher') return ['', '']; return x.escalate ? ['עברה לוועדה', 'g'] : ['לא קונים עכשיו', '']; }
+const openRec = x => x.is_real && x.status === 'approved_by_risk' && ['buy','add','sell','trim'].includes(x.action) && !(x.expires_at && x.expires_at.slice(0, 10) < new Date().toISOString().slice(0, 10));
+const repBtn = x => { const [v, c] = verdict(x); return `<button class="rep" data-go="rep:${esc(x.path)}"><span class="hd"><span class="sym">${esc(x.symbol)}</span>${v ? `<span class="pill ${c}">${esc(v)}</span>` : ''}${x.agent !== 'researcher' ? `<span class="meta">${AG[x.agent] || esc(x.agent)}</span>` : ''}</span><p>${esc(concl(x.body).replace(/^לא קונים( עכשיו)?:\s*/, ''))}</p></button>`; };
 
 function render(){
-  const r = D.real;
-  if (D.me) $('hello').textContent = `התיק של ${D.me}`;
-  if (D.guide) $('guide').innerHTML = esc(D.guide).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
-  if (r.capital_set === false) { $('msg').innerHTML = '<div class="err">עוד לא הזנת הון התחלתי. שלח לבוט למשל /capital 5000</div>'; r.start_ils = r.start_ils || 1; }
+  const r = D.real, start = r.start_ils || 1, gain = r.value_ils - start, pts = r.daily?.points || [];
+  $('msg').innerHTML = '';
+  $('hello').textContent = D.me ? `התיק של ${D.me}` : 'התיק האמיתי';
   $('v').textContent = ils(r.value_ils);
-  const ch = r.value_ils / r.start_ils - 1; $('vc').innerHTML = `<span class="${cls(ch)}">${pct(ch)}</span>`;
-  $('asof').textContent = `מחירים עד ${dm(D.latest_price_date)} · עודכן ${new Date(D.generated_at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · דולר ${D.usd_ils}`;
-  $('k1').textContent = ils(r.cash_ils);
-  $('k2').textContent = `${r.positions.length} מתוך ${r.feasibility?.max_positions_by_fees ?? '?'}`;
-  $('k3').textContent = ils(r.fees_ils);
-  $('pos').innerHTML = r.positions.length ? r.positions.map(p => `<div class="row"><div><div class="sym">${esc(p.symbol)}</div><div class="meta">${esc(p.qty)} מניות · ${usd(p.price_usd)} · סטופ ${p.stop_usd ? usd(p.stop_usd) : '<span class="pill r">אין</span>'}</div></div><div style="text-align:left"><b>${ils(p.value_ils)}</b><div class="${cls(p.pnl_pct||0)}">${pct(p.pnl_pct)}</div></div></div>`).join('')
-    : '<div class="empty">אין פוזיציות. הכל במזומן, וזה בסדר: המערכת עדיין בשלב הנייר.</div>';
-  $('trades').innerHTML = r.trades.length ? r.trades.map(t => `<div class="row"><div><span class="sym">${esc(t.symbol)}</span> <span class="pill">${t.side==='buy'?'קנייה':'מכירה'}</span><div class="meta">${esc((t.executed_at||'').slice(0,10))}${(t.note||'').startsWith('undo')?' · ביטול':''}</div></div><div>${esc(t.qty)} × ${usd(t.price_usd)}</div></div>`).join('') : '<div class="empty">עוד לא רשמת עסקאות.</div>';
-  $('recs').innerHTML = D.recommendations.length ? D.recommendations.map(x => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span><span class="sym">${esc(x.symbol)}</span> · ${ACT[x.action]||esc(x.action)} <span class="pill ${x.status==='vetoed'?'r':x.status==='approved_by_risk'?'g':''}">${ST[x.status]||esc(x.status)}</span></span><span class="meta">${x.is_real?'אמיתי':'נייר'} · ${dm(x.created_at)}</span></div>
-    ${x.stop?`<div class="meta">כניסה ${usd(x.entry_low)}–${usd(x.entry_high)} · סטופ ${usd(x.stop)} · ${ils(x.amount_ils)}</div>`:''}
-    <div class="checks">${(x.checks||[]).filter(c=>!c.passed||['planned_loss','cost_cap'].includes(c.rule)).map(c=>`<div>${c.passed?'✓':'✕'} ${RULE[c.rule]||esc(c.rule)}: ${esc(c.detail)}</div>`).join('')}</div>
-    <button class="back rep-open" data-sym="${esc(x.symbol)}" style="margin-top:6px">נימוק מלא</button></div>`).join('')
-    : '<div class="empty">עדיין אין המלצות. הן נוצרות רק כשהחוקר מעביר מניה לוועדה.</div>';
-  const q = D.queue?.candidates || [];
-  $('queue').innerHTML = q.length ? q.map(c => `<div class="row"><div><span class="sym">${esc(c.symbol)}</span><div class="meta">${esc(c.name||'')}</div></div><div class="meta">${usd(c.last_close_usd)} · חודש <span class="${cls(c.ret_1m||0)}">${pct(c.ret_1m)}</span></div></div>`).join('') : '<div class="empty">התור ריק.</div>';
-  $('reps').innerHTML = D.reports.length ? D.reports.map((x,i) => `<div class="row rep" tabindex="0" data-i="${i}"><div><span class="sym">${esc(x.symbol)}</span> <span class="pill">${AG[x.agent]||esc(x.agent)}</span>${x.escalate?' <span class="pill g">לוועדה</span>':''}<div class="meta">${esc(concl(x.body)).slice(0,120)}</div></div><div class="meta">${dm(x.date)}</div></div>`).join('') : '<div class="empty">אין עדיין דוחות.</div>';
-  document.querySelectorAll('.rep').forEach(el => { const o = () => openRep([D.reports[+el.dataset.i]]); el.addEventListener('click', o); el.addEventListener('keydown', e => e.key === 'Enter' && o()); });
-  document.querySelectorAll('.rep-open').forEach(el => el.addEventListener('click', () => { show('res'); openRep(D.reports.filter(r => r.symbol === el.dataset.sym).slice(0, 3)); }));
-  $('jobs').innerHTML = D.jobs.map(j => `<div class="row"><span>${esc(j.job)}</span><span>${j.status==='ok'?'<span class="pill g">תקין</span>':'<span class="pill r">'+esc(j.status)+'</span>'} <span class="meta">${esc((j.at||'').slice(5,16).replace('T',' '))}</span></span></div>`).join('');
-  const f = r.feasibility || {};
-  $('feas').innerHTML = `<div class="row"><span>הון אמיתי</span><b>${ils(f.capital_ils)}</b></div><div class="row"><span>מקסימום פוזיציות לפי עמלות</span><b>${esc(f.max_positions_by_fees)}</b></div><div class="row"><span>פוזיציה מינימלית (עלות עד 6%)</span><b>${usd(f.min_position_usd_for_cost_cap)}</b></div><div class="row"><span>קנייה מקסימלית עם סטופ 8%</span><b>${ils(f.max_buy_ils_with_8pct_stop)}</b></div>`;
-  renderChat();
-  if (tab === 'exp') chart();
+  $('chg').innerHTML = r.capital_set === false ? '' : `<span class="n ${cls(Math.round(gain))}">${dils(gain)} (${pct(gain / start)}) <small>${r.daily ? 'מאז ' + dm(r.daily.since) : 'מההתחלה'}</small></span>`
+    + (pts.length > 2 ? (d => `<span class="n ${cls(Math.round(d))}">${dils(d)} <small>ביום המסחר האחרון</small></span>`)(pts.at(-1).value - pts.at(-2).value) : '');
+  $('asof').textContent = `לפי מחירי הסגירה של ${dm(D.latest_price_date)}`;
+  todo(r); buyCard(r); whyCard(r, gain);
+  const last = D.reports.length ? D.reports[0].date : null;
+  $('lastreps').innerHTML = last ? `<p class="meta">${dayName(last)}</p>` + D.reports.filter(x => x.date === last).slice(0, 4).map(repBtn).join('') + '<button class="btn ghost" data-go="reps">כל הדוחות</button>' : '<p class="meta">עוד אין דוחות.</p>';
+  holdings(r); recs(); reports(); chat(); system(r); charts();
 }
 
-const QST = {pending:'ממתין לחוקרים',answered:'נענה',awaiting_owner:'ממתין לאישורים',approved:'אושר ונכנס למערכת',denied:'נדחה',failed:'נכשל'};
-function renderChat(){
-  const c = D.chat || {items:[]}, log = $('chatlog'); log.innerHTML = '';
-  if (!c.items.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'עוד לא שאלת. כתוב שאלה למטה.'; log.append(e); }
-  for (const it of c.items) {
-    const q = document.createElement('div'); q.className = 'bub q'; q.textContent = it.q;
-    const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${dm(it.asked_at)} · ${QST[it.status] || it.status}`; q.append(m); log.append(q);
-    if (it.answer) { const a = document.createElement('div'); a.className = 'bub a body'; md(it.answer, a);
-      if (it.change) { const p = document.createElement('p'); p.className = 'pill' + (it.status === 'approved' ? ' g' : it.status === 'denied' ? ' r' : ''); p.textContent = `בקשת שינוי: ${it.change} · ${QST[it.status] || ''}`; a.append(p); }
-      log.append(a); }
-  }
-  const ap = c.approvals || [];
-  $('apprcard').style.display = ap.length ? '' : 'none';
-  $('appr').innerHTML = ap.map(x => `<div class="row" style="display:block"><b>${esc(x.who)}</b>: ${esc(x.change || '')}${x.my_vote ? `<span class="pill">${x.my_vote==='ok'?'אישרת, ממתין לאחרים':'דחית'}</span>` : ''}${x.review ? `<div style="margin-top:4px"><span class="pill ${x.review.recommendation==='reject'?'r':'g'}">החוקרים ממליצים: ${({approve:'לאשר',reject:'לדחות',modify:'לאשר בשינוי'})[x.review.recommendation]||''}</span><div class="meta">${esc(x.review.reasons)}</div></div>` : ''}</div>`).join('');
+function todo(r){
+  const c = [], wait = (D.chat?.approvals || []).filter(a => !a.my_vote), days = (Date.now() - new Date(D.latest_price_date + 'T23:00:00Z')) / 864e5;
+  const card = (h, p, b = '') => c.push(`<div class="card warn"><h2>${h}</h2><p>${p}</p>${b}</div>`);
+  if (r.capital_set === false) card('עוד לא הזנת כמה כסף יש בתיק', 'שולחים לבוט, למשל: /capital 5000', '<button class="btn" data-go="bot">פתיחת הבוט</button>');
+  for (const x of D.recommendations.filter(openRec)) card(`המלצת ${ACT[x.action]}: ${esc(x.symbol)}`, `${x.entry_low ? `מחיר כניסה ${usd(x.entry_low)} עד ${usd(x.entry_high)}. ` : ''}${x.amount_ils ? `סכום ${ils(x.amount_ils)}. ` : ''}${x.stop ? `מחיר יציאה ${usd(x.stop)}.` : ''}`, '<button class="btn" data-go="recs">לפרטי ההמלצה</button>');
+  for (const p of r.positions) if (p.stop_usd && p.price_usd <= p.stop_usd * 1.03) card(p.price_usd <= p.stop_usd ? `${esc(p.symbol)} ירדה אל מחיר היציאה` : `${esc(p.symbol)} קרובה למחיר היציאה`, `המחיר ${usd(p.price_usd)}, מחיר היציאה שקבעת ${usd(p.stop_usd)}.`);
+  if (wait.length) card(wait.length === 1 ? 'בקשת שינוי אחת מחכה לתשובה שלך' : `${wait.length} בקשות שינוי מחכות לתשובה שלך`, esc(wait[0].change || '') + (wait.length > 1 ? ' ועוד.' : ''), '<div class="btns"><button class="btn" data-go="bot">מענה בבוט</button><button class="btn ghost" data-go="chat">לקריאה</button></div>');
+  if (days > 4.5) card('המחירים לא התעדכנו כמה ימים', `העדכון האחרון הוא מ-${dm(D.latest_price_date)}. המספרים כאן לא עדכניים.`);
+  else if (D.jobs.some(j => j.status === 'failed')) card('חלק מהעדכון נכשל', 'ייתכן שחלק מהנתונים חסרים. הפירוט במסך המערכת.', '<button class="btn ghost" data-go="sys">לפירוט</button>');
+  $('todo').innerHTML = c.join('');
+  $('dot').hidden = !wait.length; $('dot').textContent = wait.length; if (wait.length) $('dot').setAttribute('aria-label', 'ממתינות לתשובה: ' + wait.length);
 }
 
-function concl(body){ const m = (body||'').split('## מסקנה')[1]; return (m || body || '').trim().split('\n')[0]; }
-
-function md(body, host){ // tiny markdown: ## headings, - bullets, paragraphs; all as text
-  let ul = null;
-  for (const line of (body||'').split('\n')) {
-    const t = line.trim().replace(/\*\*/g, '');
-    if (!t) { ul = null; continue; }
-    if (t.startsWith('#')) { ul = null; const h = document.createElement('h3'); h.textContent = t.replace(/^#+\s*/, ''); host.append(h); }
-    else if (/^[-*]\s/.test(t)) { if (!ul) { ul = document.createElement('ul'); host.append(ul); } const li = document.createElement('li'); li.textContent = t.slice(2); ul.append(li); }
-    else { ul = null; const p = document.createElement('p'); p.textContent = t; host.append(p); }
-  }
+function buyCard(r){
+  const from = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), scan = D.queue?.scan?.universe;
+  const reps = D.reports.filter(x => x.date >= from && x.agent === 'researcher'), up = reps.filter(x => x.escalate).length;
+  const buys = D.recommendations.filter(x => (x.created_at || '').slice(0, 10) >= from && ['buy','add'].includes(x.action) && x.status !== 'vetoed').length;
+  const live = D.recommendations.filter(x => openRec(x) && ['buy','add'].includes(x.action)).length;
+  const li = (n, t) => `<li class="${n ? '' : 'z'}"><b class="n">${n ?? '–'}</b>${t}</li>`;
+  $('buycard').innerHTML = `<h2>${live ? 'יש המלצת קנייה פתוחה' : 'כרגע אין המלצת קנייה'}</h2><p class="meta">כך סוננו המניות ב-7 הימים האחרונים:</p>
+    <ol class="steps">${li(scan, 'נסרקות בכל פעם')}${li(reps.length, 'נחקרו לעומק')}${li(up, 'עברו לוועדה')}${li(buys, 'הומלצו לקנייה')}</ol>
+    <p>${live ? 'הפרטים המלאים נמצאים במסך המחקר, תחת "המלצות".' : up ? 'מניה שעברה לוועדה צריכה לעבור גם את בדיקות הסיכון לפני שהיא הופכת להמלצה.' : reps.length ? 'החוקר לא מצא מניה שהרווח הצפוי בה מצדיק את הסיכון ואת העמלות, ולכן אף אחת לא עברה לוועדה.' : 'לא נחקרו מניות בימים האחרונים.'}</p>
+    ${D.real_buys_enabled === false ? '<p style="margin-top:8px">בנוסף, עוד לא אושרה שיטה לכסף אמיתי. עד אז, גם המלצת קנייה תסומן "על הנייר בלבד".</p>' : ''}
+    <button class="btn ghost" data-go="reps" style="margin-top:12px">למה כל מניה נפסלה</button>`;
 }
 
-function openRep(list){
-  const v = $('repview'); v.innerHTML = ''; $('replist').style.display = 'none';
-  const back = document.createElement('button'); back.className = 'back'; back.textContent = '→ חזרה לרשימה';
-  back.onclick = () => { v.innerHTML = ''; $('replist').style.display = ''; }; v.append(back);
-  if (!list.length) { const p = document.createElement('div'); p.className = 'card empty'; p.textContent = 'לא נמצאו דוחות.'; v.append(p); }
+function whyCard(r, gain){
+  const w = $('whycard'), fx = r.dollar_effect_ils; w.hidden = fx == null || !r.positions.length; if (w.hidden) return;
+  const fees = -(r.fees_ils || 0), stocks = gain - fx - fees, last = r.daily?.points?.at(-1), gap = last ? last.value - last.voo : null;
+  const row = (n, t, v) => `<div class="row"><div><b>${n}</b><div class="meta">${t}</div></div><b class="n end ${cls(Math.round(v))}">${dils(v)}</b></div>`;
+  w.innerHTML = `<h2>ממה מורכב הרווח או ההפסד</h2><div>${row('המניות והקרנות', 'השינוי במחירים בדולרים', stocks)}${row('שער הדולר', fx < 0 ? 'הדולר נחלש, ולכן ההחזקות שוות פחות שקלים' : 'הדולר התחזק, ולכן ההחזקות שוות יותר שקלים', fx)}${row('עמלות', 'דמי טיפול ועמלות מסחר, לפי הערכה', fees)}${row('סך הכול', r.daily ? 'מאז ' + dm(r.daily.since) : 'מההתחלה', gain)}</div>
+    ${gap == null ? '' : `<p style="border-top:1px solid var(--line);padding-top:12px">${Math.abs(gap) < 1 ? 'התיק שווה כמו אותו סכום בקרן המדד VOO.' : `אילו כל הסכום היה בקרן המדד VOO, היו לך ${gap > 0 ? 'פחות' : 'עוד'} ${ils(Math.abs(gap))}.`}</p>`}`;
+}
+
+function holdings(r){
+  const items = [...r.positions].sort((a, b) => b.value_ils - a.value_ils), share = v => r.value_ils > 0 ? v / r.value_ils : 0;
+  const nm = p => NICK[p.symbol] || (p.name && p.name !== p.symbol ? p.name : '');
+  $('pos').innerHTML = items.map(p => { const g = p.value_ils - p.cost_ils; return `<details class="hold"><summary><span class="main"><span style="display:flex;justify-content:space-between;gap:12px"><span><span class="sym">${esc(p.symbol)}</span><br><span class="meta">${esc(nm(p))}</span></span><span class="end n" style="text-align:left"><b>${ils(p.value_ils)}</b><br><span class="${cls(Math.round(g))}">${dils(g)}</span></span></span><span class="share" style="display:block"><i style="width:${Math.max(1, share(p.value_ils) * 100)}%"></i></span></span>${chev}</summary>
+    <dl class="kv"><dt>חלק מהתיק</dt><dd>${L((share(p.value_ils) * 100).toFixed(1) + '%')}</dd><dt>כמות</dt><dd>${L(p.qty)}</dd><dt>מחיר אחרון</dt><dd>${usd(p.price_usd)}</dd><dt>רווח או הפסד בשקלים</dt><dd>${pct(p.pnl_pct)}</dd><dt>מחיר יציאה (סטופ)</dt><dd>${p.stop_usd ? usd(p.stop_usd) : 'לא נקבע'}</dd></dl>
+    <button class="btn ghost" data-go="stop:${esc(p.symbol)}" style="margin-bottom:14px">${p.stop_usd ? 'שינוי מחיר היציאה' : 'קביעת מחיר יציאה'}</button></details>`; }).join('')
+    + `<div class="row"><div><b>מזומן</b><div class="meta">${L((share(r.cash_ils) * 100).toFixed(1) + '%')} מהתיק</div></div><b class="n">${ils(r.cash_ils)}</b></div>`;
+  $('tsyms').innerHTML = items.map(p => `<option value="${esc(p.symbol)}">`).join('');
+  $('trades').innerHTML = r.trades.length ? r.trades.map(t => `<div class="row"><div><span class="sym">${esc(t.symbol)}</span> <span class="pill">${t.note === 'opening' ? 'יתרת פתיחה' : (t.note || '').startsWith('undo') ? 'ביטול' : t.side === 'buy' ? 'קנייה' : 'מכירה'}</span><div class="meta">${dm(t.executed_at)}</div></div><div class="end n">${L(t.qty)} במחיר ${usd(t.price_usd)}</div></div>`).join('') : '<p class="meta">עוד לא נרשמו פעולות.</p>';
+}
+
+let tk = 'buy';
+function kind(k){ tk = k; press($('trade').querySelector('.seg'), k); $('tqw').hidden = k === 'stop'; $('terr').textContent = ''; }
+$('trade').querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) kind(b.dataset.k); });
+$('trade').addEventListener('submit', e => { e.preventDefault();
+  const num = id => { const s = $(id).value.trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(s) && +s > 0 ? s : null; }, s = $('tsym').value.trim().toUpperCase(), q = num('tqty'), p = num('tpx');
+  const bad = !/^[A-Z][A-Z.\-]{0,9}$/.test(s) ? ['tsym', 'צריך סימול באנגלית, למשל NVDA.'] : tk !== 'stop' && !q ? ['tqty', 'צריך כמות גדולה מאפס, במספרים בלבד.'] : !p ? ['tpx', 'צריך מחיר בדולרים, במספרים בלבד.'] : null;
+  $('terr').textContent = bad ? bad[1] : ''; if (bad) { $(bad[0]).focus(); return; }
+  bot(tk === 'stop' ? `/stop ${s} ${p}` : `/${tk} ${s} ${q} ${p}`); });
+
+function recs(){
+  $('p-recs').innerHTML = D.recommendations.length ? D.recommendations.map(x => `<div class="card"><h2>${ACT[x.action] || esc(x.action)}: <span class="sym">${esc(x.symbol)}</span></h2><p><span class="pill ${x.status === 'vetoed' ? 'r' : x.status === 'approved_by_risk' ? 'g' : ''}">${ST[x.status] || esc(x.status)}</span> <span class="meta">${x.is_real ? 'כסף אמיתי' : 'על הנייר בלבד'}, ${dm(x.created_at)}</span></p>
+    ${x.stop ? `<dl class="kv"><dt>מחיר כניסה</dt><dd>${usd(x.entry_low)} עד ${usd(x.entry_high)}</dd><dt>מחיר יציאה (סטופ)</dt><dd>${usd(x.stop)}</dd><dt>סכום</dt><dd>${ils(x.amount_ils)}</dd></dl>` : ''}
+    ${(x.checks || []).filter(c => !c.passed || ['planned_loss','cost_cap'].includes(c.rule)).map(c => `<p class="meta"><b>${c.passed ? '✓ עבר' : '✕ לא עבר'}</b> ${RULE[c.rule] || esc(c.rule)}: ${esc(c.detail)}</p>`).join('')}
+    <button class="btn ghost" style="margin-top:12px" data-go="rep:${esc(D.reports.filter(q => q.symbol === x.symbol).slice(0, 3).map(q => q.path).join('|'))}">הנימוק המלא</button></div>`).join('')
+    : '<div class="card"><h2>עוד אין המלצות</h2><p>המלצה נוצרת רק אחרי שהחוקר מעביר מניה לוועדה, והוועדה מחליטה עליה. ברגע שתהיה המלצת קנייה שעברה את הבדיקות, היא תופיע בראש מסך הבית ותישלח אליך בבוט.</p></div>';
+}
+
+function reports(){
+  let day = null, out = '';
+  for (const x of D.reports.slice(0, repLimit)) { if (x.date !== day) { day = x.date; out += `<div class="day">${dayName(day)}</div>`; } out += repBtn(x); }
+  $('reps').innerHTML = (out || '<p class="meta">עוד אין דוחות.</p>') + (D.reports.length > repLimit ? '<button class="btn ghost" data-go="morereps">דוחות ישנים יותר</button>' : '');
+  const q = D.queue?.candidates || [], done = new Set(D.reports.filter(x => x.date > (D.queue?.date || '')).map(x => x.symbol)), left = q.filter(c => !done.has(c.symbol));
+  $('queue').innerHTML = left.length ? left.map(c => `<div class="row"><div><span class="sym">${esc(c.symbol)}</span><div class="meta">${esc(c.name || '')}</div></div><div class="end n">${usd(c.last_close_usd)}<div class="meta">בחודש <span class="${cls(c.ret_1m || 0)}">${pct(c.ret_1m)}</span></div></div></div>`).join('') : '<p class="meta">כל המניות שנבחרו כבר נחקרו. הבחירה הבאה נעשית אחרי סגירת המסחר.</p>';
+}
+
+function openRep(paths){ fillRep(paths); show('rep', {rep: paths}); }
+function fillRep(paths){
+  const v = $('repview'), list = paths.map(p => D.reports.find(x => x.path === p)).filter(Boolean); v.innerHTML = '';
+  const back = document.createElement('button'); back.className = 'btn ghost'; back.style.cssText = 'width:auto;margin-top:14px;background:var(--panel)'; back.textContent = '→ חזרה'; back.onclick = () => history.back(); v.append(back);
+  if (!list.length) { const p = document.createElement('div'); p.className = 'card'; p.textContent = 'לא נמצא דוח למניה הזאת.'; v.append(p); }
   for (const x of list) {
-    const c = document.createElement('div'); c.className = 'card';
-    const h = document.createElement('h2'); h.textContent = `${AG[x.agent]||x.agent} · ${x.symbol}`; c.append(h);
-    const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${x.date} · נתונים עד ${x.data_cutoff} · ביטחון ${({low:'נמוכה',medium:'בינונית',high:'גבוהה'})[x.confidence]||x.confidence||'?'}`; c.append(m);
-    if (x.recommendation) { const r = x.recommendation, b = document.createElement('p'); b.className = 'pill g'; b.textContent = `המלצה: ${ACT[r.action]||r.action}${r.stop?` · סטופ ${r.stop}$`:''}${r.expires_at?` · עד ${r.expires_at}`:''}`; c.append(b); }
-    const body = document.createElement('div'); body.className = 'body'; md(x.body, body); c.append(body);
-    if (x.facts?.length) {
-      const fh = document.createElement('h3'); fh.textContent = `מקורות ועובדות (${x.facts.length})`; c.append(fh);
-      for (const f of x.facts) {
-        const d = document.createElement('div'); d.className = 'fact';
-        const k = document.createElement('span'); k.className = 'pill' + (f.kind === 'fact' ? ' g' : f.kind === 'rumor' ? ' r' : ''); k.textContent = KIND[f.kind] || f.kind; d.append(k);
-        const s = document.createElement('span'); s.className = 'st'; s.textContent = f.statement; d.append(s);
-        const src = document.createElement('div'); src.className = 'meta';
-        if (/^https:\/\//.test(f.url)) { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = f.source; src.append(a); } else src.append(f.source);
-        src.append(` · ${({primary:'מקור ראשוני',secondary:'מקור משני',social:'רשת חברתית'})[f.source_quality]||''} ${f.published_at?'· '+f.published_at:''}`);
-        d.append(src); c.append(d);
-      }
-    }
+    const c = document.createElement('div'), [vd, vc] = verdict(x); c.className = 'card';
+    c.innerHTML = `<h2 style="font-size:1.5rem"><span class="sym" style="font-size:inherit">${esc(x.symbol)}</span></h2><p>${vd ? `<span class="pill ${vc}">${esc(vd)}</span> ` : ''}<span class="meta">${AG[x.agent] || esc(x.agent)}, ${dm(x.date)}. רמת הביטחון: ${({low:'נמוכה',medium:'בינונית',high:'גבוהה'})[x.confidence] || 'לא צוינה'}.</span></p><p class="concl" style="margin:12px 0"></p>`;
+    c.querySelector('.concl').textContent = concl(x.body);
+    if (x.recommendation?.stop) { const p = document.createElement('p'); p.innerHTML = `מחיר יציאה ${usd(x.recommendation.stop)}${x.recommendation.expires_at ? `, בתוקף עד ${dm(String(x.recommendation.expires_at))}` : ''}`; c.append(p); }
+    const parts = ('\n' + (x.body || '')).split(/\n## /);
+    for (const [i, part] of parts.entries()) { const nl = part.indexOf('\n'), head = i ? part.slice(0, nl < 0 ? undefined : nl).trim() : '', text = i ? (nl < 0 ? '' : part.slice(nl)) : part; if (!text.trim()) continue;
+      if (!i) { const b = document.createElement('div'); b.className = 'body'; md(text, b); c.append(b); continue; }
+      section(c, head, b => md(text, b), ['תקציר', 'סיכונים'].includes(head)); }
+    if (x.facts?.length) section(c, `מקורות ועובדות (${x.facts.length})`, b => { for (const f of x.facts) {
+      const d = document.createElement('div'); d.className = 'fact';
+      const k = document.createElement('span'); k.className = 'pill'; k.textContent = KIND[f.kind] || f.kind; d.append(k);
+      const s = document.createElement('span'); s.className = 'st'; s.textContent = f.statement; d.append(s);
+      const src = document.createElement('div'); src.className = 'meta';
+      if (/^https:\/\//.test(f.url)) { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = f.source; src.append(a); } else src.append(f.source || '');
+      src.append(` (${({primary:'מקור ראשוני',secondary:'מקור משני',social:'רשת חברתית'})[f.source_quality] || 'מקור'}${f.published_at ? ', ' + dm(String(f.published_at)) : ''})`);
+      d.append(src); b.append(d); } });
     v.append(c);
   }
-  window.scrollTo(0, 0);
+}
+function section(host, title, fill, open){ const d = document.createElement('details'); d.className = 'sec'; d.open = !!open; const s = document.createElement('summary'); s.textContent = title; s.insertAdjacentHTML('beforeend', chev); const b = document.createElement('div'); b.className = 'body'; fill(b); d.append(s, b); host.append(d); }
+
+function md(body, host){ // tiny markdown: headings, bullets, **bold**, paragraphs; everything goes in as text
+  let ul = null;
+  const put = (el, t) => { t.split(/\*\*(.+?)\*\*/).forEach((p, i) => { if (!p) return; if (i % 2) { const b = document.createElement('b'); b.textContent = p; el.append(b); } else el.append(p); }); return el; };
+  for (const line of (body || '').split('\n')) {
+    const t = line.trim().replace(/^>\s?/, '');
+    if (!t) { ul = null; continue; }
+    if (t.startsWith('#')) { ul = null; host.append(put(document.createElement('h3'), t.replace(/^#+\s*/, ''))); }
+    else if (/^[-*]\s/.test(t)) { if (!ul) { ul = document.createElement('ul'); host.append(ul); } ul.append(put(document.createElement('li'), t.slice(2))); }
+    else { ul = null; host.append(put(document.createElement('p'), t)); }
+  }
 }
 
-function chart(){
-  const svg = $('chart'); if (!D || !svg.clientWidth) return;
-  const W = svg.clientWidth, H = 230, S = [];
-  const col = {G:'#5b8fd9',C:'#1f7a4a',D:'#8a63c2',VOO:'#e8251a'};
-  for (const [k,p] of Object.entries(D.paper)) S.push({k, name:`${k} · ${p.name}`, h:p.history});
-  if (D.voo.length) S.push({k:'VOO', name:'VOO (מדד הייחוס)', h:D.voo});
-  const dates = [...new Set(S.flatMap(s => s.h.map(x => x[0])))].sort();
-  const vals = S.flatMap(s => s.h.map(x => (x[1]/10000-1)*100));
-  if (!dates.length) { svg.innerHTML = ''; return; }
-  const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
-  const x = d => 34 + (W - 44) * (dates.length > 1 ? dates.indexOf(d)/(dates.length-1) : .5);
-  const y = v => 10 + (H - 34) * (1 - (v - lo)/(hi - lo));
-  let out = `<line x1="34" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".25" stroke-dasharray="3 3"/>`;
-  out += `<text x="0" y="${y(hi)+4}">${hi.toFixed(0)}%</text><text x="0" y="${y(lo)}">${lo.toFixed(0)}%</text><text x="34" y="${H-4}">${esc(dm(dates[0]))}</text><text x="${W-40}" y="${H-4}">${esc(dm(dates.at(-1)))}</text>`;
-  for (const s of S) { const pts = s.h.map(([d,v]) => `${x(d).toFixed(1)},${y((v/10000-1)*100).toFixed(1)}`);
-    out += pts.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="${col[s.k]}" stroke-width="2.2"/>` : `<circle cx="${pts[0].split(',')[0]}" cy="${pts[0].split(',')[1]}" r="4" fill="${col[s.k]}"/>`; }
-  svg.setAttribute('direction','ltr'); svg.style.direction = 'ltr'; svg.style.color = 'var(--mute)'; svg.innerHTML = out;
-  const best = Math.max(...S.map(s => Math.abs(s.h.at(-1)[1]/10000-1)), .01);
-  $('legend').innerHTML = S.map(s => { const r = s.h.at(-1)[1]/10000-1; return `<div><span style="width:9.5em;color:${col[s.k]};font-weight:700">${esc(s.name)}</span><i style="width:${Math.max(2, Math.abs(r)/best*40)}%;background:${col[s.k]}"></i><b class="${cls(r)}">${pct(r)}</b></div>`; }).join('');
-  $('exph').textContent = `תיקי נייר מול VOO · שבוע ${Math.max(1, Math.ceil(dates.length/5))} מתוך 8`;
+const QST = {pending:'מחכה לחוקרים',answered:'נענתה',awaiting_owner:'מחכה לאישור של כולם',approved:'אושרה ונכנסה למערכת',denied:'נדחתה',failed:'נכשלה'};
+function chat(){
+  const c = D.chat || {items:[]}, log = $('chatlog'); log.innerHTML = '';
+  if (!c.items.length) log.innerHTML = '<p class="meta">עוד לא שאלת. אפשר להתחיל באחת השאלות למעלה.</p>';
+  [...c.items].reverse().forEach((it, i) => {
+    const d = document.createElement('details'); d.className = 'qa';
+    d.innerHTML = `<summary><span><span class="q"></span><span class="meta">${dm(it.asked_at)}, ${QST[it.status] || esc(it.status)}</span></span>${chev}</summary><div class="body" style="padding-bottom:14px"></div>`;
+    d.querySelector('.q').textContent = it.q; const b = d.querySelector('.body');
+    if (it.answer) md(it.answer, b); else b.textContent = 'החוקרים עוד לא ענו.';
+    log.append(d); });
+  const ap = c.approvals || [], mine = ap.filter(a => !a.my_vote), rest = ap.filter(a => a.my_vote), REC = {approve:'לאשר',reject:'לדחות',modify:'לאשר בשינוי'};
+  const one = x => `<div style="border-top:1px solid var(--line);padding:12px 0"><b>${esc(x.change || '')}</b><div class="meta">ביקש: ${esc(x.who)}${x.my_vote ? (x.my_vote === 'ok' ? '. אישרת, ומחכים לאחרים.' : '. דחית.') : ''}</div>${x.review ? `<p style="margin-top:6px">המלצת החוקרים: <b>${REC[x.review.recommendation] || ''}</b></p><details class="more"><summary>הנימוק${chev}</summary><p>${esc(x.review.reasons)}</p>${x.review.risks ? `<p style="margin-top:8px"><b>סיכונים:</b> ${esc(x.review.risks)}</p>` : ''}</details>` : ''}</div>`;
+  $('appr').innerHTML = (mine.length ? `<div class="card warn"><h2>מחכה לתשובה שלך</h2><p class="meta">מאשרים או דוחים בכפתורים שבטלגרם. שינוי נכנס רק אם כולם מאשרים.</p>${mine.map(one).join('')}<button class="btn" data-go="bot">מענה בבוט</button></div>` : '')
+    + (rest.length ? `<div class="card"><h2>מחכה לאחרים</h2><div>${rest.map(one).join('')}</div></div>` : '');
 }
-new ResizeObserver(() => tab === 'exp' && chart()).observe(document.body);
+$('chips').innerHTML = ['למה אין המלצות קנייה?', 'מה הסיכון הגדול בתיק שלי?', 'איך התיק שלי לעומת VOO?'].map(q => `<button type="button">${q}</button>`).join('');
+$('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('ask').value = e.target.textContent; $('ask').focus(); } });
+
+function paperChart(){
+  const voo = D.voo_ils?.length ? D.voo_ils : D.voo || [], src = [['D','var(--s2)'],['C','var(--s3)'],['G','var(--s1)']].filter(([k]) => D.paper[k]);
+  const dates = [...new Set([...src.flatMap(([k]) => D.paper[k].history.map(x => x[0])), ...voo.map(x => x[0])])].sort(); if (!dates.length) { $('pplot').innerHTML = '<p class="meta">עוד אין נתונים.</p>'; return; }
+  const fill = h => { const m = new Map(h); let last = null; return dates.map(d => last = m.has(d) ? m.get(d) / 10000 - 1 : last); };
+  const S = src.map(([k, c]) => ({n: D.paper[k].name, c, v: fill(D.paper[k].history)})); if (voo.length) S.push({n:'VOO לפני עמלות', c:'var(--ref)', dash:1, v:fill(voo)});
+  lineChart($('pplot'), {labels:dates.map(dm), fmt:pct, height:230, series:S});
+  $('exph').textContent = `שבוע ${Math.max(1, Math.min(8, Math.ceil(dates.length / 5)))} מתוך 8`;
+  const best = src.map(([k]) => D.paper[k]).sort((a, b) => b.value_ils - a.value_ils);
+  $('methods').innerHTML = src.sort((a, b) => D.paper[b[0]].value_ils - D.paper[a[0]].value_ils).map(([k]) => { const p = D.paper[k]; return `<div class="row"><div><b>${esc(p.name)}</b><div class="meta">${METHOD[k] || ''}</div></div><div class="end n"><b>${ils(p.value_ils)}</b><br><span class="${cls(p.value_ils - 10000)}">${pct(p.value_ils / 10000 - 1)}</span></div></div>`; }).join('');
+}
+
+function system(r){
+  const bad = D.jobs.filter(j => j.status !== 'ok'), at = new Date(D.generated_at).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
+  $('jobs').innerHTML = `<p>${bad.length ? `<b class="dn">✕ ${bad.length === 1 ? 'חלק אחד לא התעדכן כראוי' : bad.length + ' חלקים לא התעדכנו כראוי'}.</b>` : '<b class="up">✓ הכול עובד.</b>'} עודכן ב-${esc(at)}. שער הדולר: ${L(Number(D.usd_ils).toFixed(3) + ' ₪')}.</p><details class="more"${bad.length ? ' open' : ''}><summary>פירוט${chev}</summary>${D.jobs.map(j => `<div class="row"><span>${JOB[j.job] || esc(j.job)}</span><span class="end">${j.status === 'ok' ? '✓ תקין' : '<span class="pill r">' + ({failed:'נכשל',partial:'חלקי',running:'רץ עכשיו'}[j.status] || esc(j.status)) + '</span>'} <span class="meta">${dm(j.at)}</span></span></div>`).join('')}</details>`;
+  const f = r.feasibility || {};
+  $('feas').innerHTML = `<div><div class="row"><span>ההון שממנו מחושבות המגבלות</span><b class="n">${ils(f.capital_ils)}</b></div><div class="row"><span>הקנייה הקטנה ביותר שמשתלמת אחרי עמלות</span><b class="n">${usd(f.min_position_usd_for_cost_cap)}</b></div><div class="row"><span>הקנייה הגדולה ביותר, עם מחיר יציאה 8% מתחת לקנייה</span><b class="n">${ils(f.max_buy_ils_with_8pct_stop)}</b></div></div>`;
+  if (D.guide) $('guide').innerHTML = esc(D.guide).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+}
+for (const [id, key] of [['size','lab-size'],['theme','lab-theme']]) { const h = $(id), a = key.slice(4), cur = document.documentElement.dataset[a] || ''; press(h, cur);
+  h.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(h, b.dataset.k); if (b.dataset.k) document.documentElement.dataset[a] = b.dataset.k; else delete document.documentElement.dataset[a]; store(key, b.dataset.k || null); charts(); }); }
 
 const b64 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
 const tob64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
@@ -313,19 +497,27 @@ async function decrypt(pw){
   }
   throw new Error(keyErr || 'wrong');
 }
+async function fetchBlob(){ const r = await fetch('data.enc.json', {cache:'no-store'}); if (!r.ok) throw new Error(r.status); BLOB = await r.json(); loadedAt = Date.now(); }
 async function load(){
-  try { const r = await fetch('data.enc.json', {cache:'no-store'}); if (!r.ok) throw new Error(r.status); BLOB = await r.json(); }
-  catch (e) { $('msg').innerHTML = '<div class="err">אין חיבור לרשת ואין נתונים שמורים.</div>'; return; }
+  try { await fetchBlob(); }
+  catch (e) { $('v').textContent = '–'; $('msg').innerHTML = '<div class="card warn"><h2>אין חיבור לרשת</h2><p>עוד לא נשמרו נתונים במכשיר הזה. כדאי לבדוק את החיבור ולנסות שוב.</p><button class="btn" onclick="location.reload()">ניסיון נוסף</button></div>'; return; }
   if (location.hash === '#join') { $('join').classList.add('on'); return; }
   let pw = null; try { pw = localStorage.getItem('lab-pw'); } catch(e) {}
-  if (pw) { try { D = await decrypt(pw); render(); return; } catch(e) {} }
+  if (pw) { let ok = false; try { D = await decrypt(pw); ok = true; } catch(e) {} if (ok) { render(); return; } }
   $('lock').classList.add('on'); $('pw').focus();
 }
+// an app left open in the background shows fresh numbers when the person comes back to it
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !D || Date.now() - loadedAt < 6e5) return;
+  let pw = null; try { pw = localStorage.getItem('lab-pw'); } catch(e) {} if (!pw) return;
+  try { await fetchBlob(); D = await decrypt(pw); render(); } catch(e) {}
+});
+$('show').addEventListener('change', e => { $('pw').type = e.target.checked ? 'text' : 'password'; });
 $('lock').addEventListener('submit', async e => {
-  e.preventDefault(); $('lockerr').textContent = 'פותח…';
+  e.preventDefault(); if (!BLOB) { $('lockerr').textContent = 'הנתונים עוד נטענים. נסה שוב בעוד רגע.'; return; } $('lockerr').textContent = 'פותח…';
   try { D = await decrypt($('pw').value); }
-  catch (err) { $('lockerr').textContent = err.message === 'pending' ? 'ההרשמה עוד לא עובדה. הנתונים שלך יופיעו תוך כשעה אחרי ששלחת לבוט.' : 'סיסמה שגויה. במכשיר חדש צריך להירשם שוב (קישור למטה).'; return; }
-  try { if ($('rem').checked) localStorage.setItem('lab-pw', $('pw').value); } catch(e) {}
+  catch (err) { $('lockerr').textContent = err.message === 'pending' ? 'ההרשמה עוד לא נקלטה. הנתונים שלך יופיעו כשעה אחרי השליחה לבוט.' : 'הסיסמה שגויה. במכשיר חדש צריך להירשם שוב, בקישור למטה.'; return; }
+  if ($('rem').checked) store('lab-pw', $('pw').value);
   $('lock').classList.remove('on'); $('pw').value = ''; $('lockerr').textContent = ''; render();
 });
 $('tojoin').addEventListener('click', e => { e.preventDefault(); $('lock').classList.remove('on'); $('join').classList.add('on'); });
@@ -348,17 +540,19 @@ $('join').addEventListener('submit', async e => {
     $('jsend').href = `https://t.me/${BOT}?start=r${cap}_${tob64url(pub)}`;
     $('jsend').style.display = 'block';
     $('joinerr').style.color = '#9be7a8';
-    $('joinerr').textContent = 'נוצר. עכשיו לחץ על הכפתור הכחול ובטלגרם לחץ Start. הנתונים שלך יופיעו כאן תוך כשעה.';
+    $('joinerr').textContent = 'נוצר. עכשיו לוחצים על הכפתור למטה, ובטלגרם על Start. הנתונים שלך יופיעו כאן תוך כשעה.';
   } catch (err) { $('joinerr').textContent = 'הדפדפן לא תומך בהצפנה הנדרשת.'; }
 });
 $('asksend').addEventListener('click', () => {
   const t = $('ask').value.trim(); if (!t) { $('ask').focus(); return; }
-  window.open(`https://t.me/${BOT}?text=${encodeURIComponent(t.startsWith('@') ? ' ' + t : t)}`, '_blank', 'noopener');
+  bot(t.startsWith('@') ? ' ' + t : t);
   $('ask').value = '';
 });
-$('logout').addEventListener('click', () => { try { localStorage.removeItem('lab-pw'); } catch(e) {} location.reload(); });
+$('logout').addEventListener('click', () => { store('lab-pw', null); location.reload(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-try { const t = localStorage.getItem('lab-tab'); if (t) show(t); } catch(e) {}
+let first = 'home'; try { first = ({rec:'res'})[localStorage.getItem('lab-tab')] || localStorage.getItem('lab-tab') || 'home'; } catch(e) {}
+if (!TABS.includes(first) || first === 'sys') first = 'home';
+history.replaceState({t:first}, ''); paint(first);
 load();
 }
 </script>
